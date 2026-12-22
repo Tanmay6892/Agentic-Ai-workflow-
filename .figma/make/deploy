@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+sh .figma/make/build-zadex
+[[ -s dist/figma-zadex/index.html ]] || {
+  echo "Expected Zadex build output at dist/figma-zadex/index.html" >&2
+  exit 1
+}
+exec figma make deploy --build-dir dist/figma-zadex

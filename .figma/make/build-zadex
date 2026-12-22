@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/../.."
+output=$PWD/dist/figma-zadex
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+
+# The repository build rewrites preview/index.html. Run it on a scratch
+# copy so the supervised preview continues to serve the checked-in page.
+mkdir -p "$stage/zadex/preview" "$stage/zadex-ng"
+cp -R zadex/project zadex/icons "$stage/zadex/"
+cp zadex/preview/build.mjs zadex/preview/helpers.js "$stage/zadex/preview/"
+cp .npmrc "$stage/"
+cp -R zadex-ng/.npmrc zadex-ng/package*.json zadex-ng/angular.json \
+  zadex-ng/tsconfig.json zadex-ng/build_bundle.sh zadex-ng/gen_docs.py \
+  zadex-ng/src "$stage/zadex-ng/"
+(
+  cd "$stage/zadex-ng"
+  npm ci
+  bash build_bundle.sh
+  cd ../zadex
+  node preview/build.mjs
+)
+
+mkdir -p "$output"
+cp "$stage/zadex/preview/index.html" "$output/index.html"
