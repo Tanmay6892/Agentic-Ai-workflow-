@@ -1,0 +1,6 @@
+.zdx-item,.zdx-attachment{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12);border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-lg);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-item-media{display:flex;flex:none;align-items:center;justify-content:center;width:var(--control-height-md);height:var(--control-height-md);border-radius:var(--radius-md);background:var(--color-background-neutral-subtle)}
+.zdx-item-media ng-icon{font-size:var(--icon-size-md)}
+.zdx-item-content{flex:1;min-width:0}
+.zdx-item-title{font-weight:var(--font-weight-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zdx-item-description{color:var(--color-text-subtle)}

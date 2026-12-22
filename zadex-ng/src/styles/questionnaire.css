@@ -1,0 +1,9 @@
+.zdx-questionnaire{display:flex;flex-direction:column;gap:var(--space-12);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-question{margin:0;padding:0;border:0}
+.zdx-question[hidden],.zdx-questionnaire button[hidden]{display:none}
+.zdx-question legend{margin-bottom:var(--space-8);padding:0;font-weight:var(--font-weight-medium)}
+.zdx-choices{display:flex;flex-direction:column;gap:var(--space-8)}
+.zdx-choice{display:flex;align-items:center;gap:var(--space-8);padding:var(--space-10) var(--space-12);border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-lg);cursor:pointer}
+.zdx-choice:has(input:checked){border-color:var(--color-background-action-strong);background:var(--color-background-action-subtle)}
+.zdx-choice:has(input:focus-visible){box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-choice input{accent-color:var(--color-background-action-strong);margin:0}

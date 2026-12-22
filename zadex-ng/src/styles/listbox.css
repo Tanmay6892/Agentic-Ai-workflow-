@@ -1,0 +1,4 @@
+.zdx-listbox{display:block;width:var(--brn-combobox-width,var(--brn-autocomplete-width,280px));min-width:240px;box-sizing:border-box;max-height:240px;overflow:auto;padding:var(--space-4);background:var(--color-background-raised);border-radius:var(--radius-lg);box-shadow:0 0 0 var(--border-width-sm) var(--color-border-overlay),var(--shadow-overlay);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default);box-sizing:border-box}
+.zdx-empty-line{padding:var(--space-8);text-align:center}
+.zdx-listbox [brncomboboxempty]:not([data-empty]){display:none}
+.zdx-option[data-highlighted]{background:var(--color-background-hover)}

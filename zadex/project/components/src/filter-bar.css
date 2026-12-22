@@ -1,0 +1,6 @@
+.zdx-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-filter-bar>.zdx-input{width:220px}
+.zdx-chip{display:inline-flex;align-items:center;gap:var(--space-6);height:var(--control-height-sm);padding:0 var(--space-10);border:var(--border-width-sm) dashed var(--color-border-strong);border-radius:var(--radius-full);background:var(--color-background-default);color:inherit;font:inherit;cursor:pointer;outline:none}
+.zdx-chip:hover{background:var(--color-background-hover)}
+.zdx-chip:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-filter-count{margin-left:auto;color:var(--color-text-subtle)}

@@ -1,0 +1,4 @@
+.zdx-page-header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--space-16);padding-bottom:var(--space-16);border-bottom:var(--border-width-sm) solid var(--color-border-default);font-family:var(--font-sans);color:var(--color-text-default)}
+.zdx-page-title{margin:var(--space-4) 0 0;font-size:var(--font-size-xl);line-height:var(--line-height-xl);font-weight:var(--font-weight-semibold)}
+.zdx-page-description{margin:var(--space-4) 0 0;font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-subtle)}
+.zdx-page-actions{display:flex;gap:var(--space-8);flex-wrap:wrap}

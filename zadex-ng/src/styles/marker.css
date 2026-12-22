@@ -1,0 +1,2 @@
+.zdx-marker{display:flex;align-items:center;justify-content:center;gap:var(--space-8);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);font-size:var(--font-size-sm);color:var(--color-text-subtle)}
+.zdx-marker::before,.zdx-marker::after{content:"";flex:1;height:var(--border-width-sm);background:var(--color-border-default)}

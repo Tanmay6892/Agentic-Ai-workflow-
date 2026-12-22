@@ -1,0 +1,7 @@
+.zdx-toggle{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-6);min-width:var(--control-height-md);height:var(--control-height-md);padding:0 var(--space-10);border:var(--border-width-sm) solid transparent;border-radius:var(--radius-lg);background:transparent;color:var(--color-text-default);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);font-weight:var(--font-weight-medium);cursor:pointer;outline:none}
+.zdx-toggle:hover{background:var(--color-background-hover)}
+.zdx-toggle[data-state=on],.zdx-toggle[aria-pressed=true]{background:var(--color-background-pressed)}
+.zdx-toggle:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-toggle:disabled{opacity:.48;pointer-events:none}
+.zdx-toggle ng-icon{font-size:var(--icon-size-md)}
+.zdx-toggle-group{display:inline-flex;gap:var(--space-2)}

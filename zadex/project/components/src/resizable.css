@@ -1,0 +1,4 @@
+.zdx-resizable{display:flex;height:180px;border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-lg);overflow:hidden}
+.zdx-resizable [brnresizablepanel]{min-width:0;overflow:hidden}
+.zdx-resize-handle{flex:none;width:var(--space-6);background:var(--color-border-default);cursor:col-resize;outline:none}
+.zdx-resize-handle:hover,.zdx-resize-handle:focus-visible{background:var(--color-border-focus)}

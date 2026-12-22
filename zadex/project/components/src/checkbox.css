@@ -1,0 +1,7 @@
+.zdx-contents{display:contents}
+.zdx-checkbox{display:inline-flex;flex:none;align-items:center;justify-content:center;width:var(--space-16);height:var(--space-16);padding:0;border:var(--border-width-sm) solid var(--color-border-strong);border-radius:var(--radius-md);background:var(--color-background-default);color:var(--color-text-on-strong);box-shadow:var(--shadow-control);cursor:pointer;outline:none;box-sizing:border-box}
+.zdx-checkbox ng-icon{font-size:var(--icon-size-sm)}
+.zdx-checkbox[aria-checked=true],.zdx-checkbox[aria-checked=mixed]{background:var(--color-background-action-strong);border-color:var(--color-background-action-strong)}
+.zdx-checkbox:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-checkbox[aria-invalid=true]{border-color:var(--color-border-danger-strong);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-danger)}
+.zdx-checkbox:disabled{opacity:.48;cursor:not-allowed}

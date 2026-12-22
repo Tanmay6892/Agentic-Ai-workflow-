@@ -1,0 +1,8 @@
+.zdx-avatar{display:inline-block;flex:none;width:var(--control-height-sm);height:var(--control-height-sm)}
+.zdx-avatar[data-size=sm]{width:var(--control-height-xs);height:var(--control-height-xs)}
+.zdx-avatar[data-size=lg]{width:var(--control-height-lg);height:var(--control-height-lg)}
+.zdx-avatar-inner{display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:var(--radius-full);background:var(--color-background-neutral-subtle);box-shadow:inset 0 0 0 var(--border-width-sm) var(--color-border-overlay);font-family:var(--font-sans);font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--color-text-subtle)}
+.zdx-avatar-inner img{width:100%;height:100%;object-fit:cover}
+.zdx-avatar-group{display:flex}
+.zdx-avatar-group>*{margin-left:calc(-1 * var(--space-8));border-radius:var(--radius-full);box-shadow:0 0 0 var(--ring-width-sm) var(--color-background-default)}
+.zdx-avatar-group>:first-child{margin-left:0}

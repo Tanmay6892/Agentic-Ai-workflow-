@@ -1,0 +1,4 @@
+.zdx-date-trigger{display:inline-flex;align-items:center;gap:var(--space-8);min-width:200px;height:var(--control-height-md);padding:0 var(--space-10);cursor:pointer;border:var(--border-width-sm) solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-background-default);color:var(--color-text-default);box-shadow:var(--shadow-control);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);box-sizing:border-box;outline:none}
+.zdx-date-trigger:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-date-trigger:disabled{opacity:.48;cursor:not-allowed}
+.zdx-popover.zdx-popover-flush{width:max-content;padding:0}

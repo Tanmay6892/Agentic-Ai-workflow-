@@ -1,0 +1,6 @@
+.zdx-scroller{display:block;position:relative;height:280px;border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-lg)}
+.zdx-scroller-viewport{display:block;height:100%;overflow:auto;scrollbar-width:thin}
+.zdx-scroller-content{display:flex;flex-direction:column;gap:var(--space-12);padding:var(--space-12)}
+.zdx-scroll-button{position:absolute;bottom:var(--space-12);left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;width:var(--control-height-sm);height:var(--control-height-sm);border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-full);background:var(--color-background-raised);color:var(--color-text-default);box-shadow:var(--shadow-control);cursor:pointer}
+.zdx-scroll-button[data-active=false]{opacity:0;pointer-events:none}
+.zdx-scroll-button:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}

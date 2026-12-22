@@ -1,0 +1,10 @@
+.zdx-table-container{width:100%;overflow-x:auto;outline:none}
+.zdx-table-container:focus-visible{box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-table{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-table caption{caption-side:bottom;margin-top:var(--space-16);color:var(--color-text-subtle)}
+.zdx-table th{height:var(--control-height-lg);padding:0 var(--space-8);text-align:left;font-weight:var(--font-weight-medium);white-space:nowrap}
+.zdx-table td{padding:var(--space-8);white-space:nowrap}
+.zdx-table tr{border-bottom:var(--border-width-sm) solid var(--color-border-default)}
+.zdx-table tbody tr:hover{background:var(--color-background-hover)}
+.zdx-table tr[aria-selected=true]{background:var(--color-background-hover)}
+.zdx-table .num{text-align:right;font-variant-numeric:tabular-nums}

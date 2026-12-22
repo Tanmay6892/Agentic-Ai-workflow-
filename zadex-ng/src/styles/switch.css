@@ -1,0 +1,6 @@
+.zdx-switch{display:inline-flex;flex:none;align-items:center;width:var(--space-32);height:calc(var(--space-16) + var(--space-2));padding:0;border:var(--border-width-sm) solid transparent;border-radius:var(--radius-full);background:var(--color-border-strong);cursor:pointer;outline:none;box-shadow:var(--shadow-control)}
+.zdx-switch[aria-checked=true]{background:var(--color-background-action-strong)}
+.zdx-switch-thumb{display:block;width:var(--space-16);height:var(--space-16);border-radius:var(--radius-full);background:var(--color-background-default);transition:transform .15s}
+.zdx-switch[aria-checked=true] .zdx-switch-thumb{transform:translateX(calc(var(--space-16) - var(--space-2)))}
+.zdx-switch:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-switch:disabled{opacity:.48;cursor:not-allowed}

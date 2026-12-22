@@ -1,0 +1,3 @@
+.zdx-popover{display:flex;flex-direction:column;gap:var(--space-12);width:288px;padding:var(--space-16);background:var(--color-background-raised);border-radius:var(--radius-lg);box-shadow:0 0 0 var(--border-width-sm) var(--color-border-overlay),var(--shadow-overlay);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default);box-sizing:border-box}
+.zdx-popover strong{font-weight:var(--font-weight-medium)}
+.zdx-popover p{margin:0;color:var(--color-text-subtle)}

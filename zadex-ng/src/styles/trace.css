@@ -1,0 +1,8 @@
+.zdx-trace{margin:0;padding:0 0 0 var(--space-12);list-style:none;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-trace-step{position:relative;padding:0 0 var(--space-12) var(--space-20)}
+.zdx-trace-step::before{content:"";position:absolute;left:0;top:var(--space-6);width:var(--space-8);height:var(--space-8);border-radius:var(--radius-full);background:var(--color-background-success-strong)}
+.zdx-trace-step:not(:last-child)::after{content:"";position:absolute;left:calc(var(--space-4) - var(--border-width-sm) / 2);top:var(--space-20);bottom:0;width:var(--border-width-sm);background:var(--color-border-default)}
+.zdx-trace-step[data-status=running]::before{background:var(--color-background-action-strong);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-trace-step[data-status=pending]{color:var(--color-text-subtle)}
+.zdx-trace-step[data-status=pending]::before{background:var(--color-border-strong)}
+.zdx-trace-step[data-status=error]::before{background:var(--color-background-danger-strong)}

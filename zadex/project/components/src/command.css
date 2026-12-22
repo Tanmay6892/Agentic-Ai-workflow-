@@ -1,0 +1,10 @@
+.zdx-command{display:block;overflow:hidden;background:var(--color-background-raised);border-radius:var(--radius-lg);box-shadow:0 0 0 var(--border-width-sm) var(--color-border-overlay),var(--shadow-overlay);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default);box-sizing:border-box}
+.zdx-command-search{display:flex;align-items:center;gap:var(--space-8);padding:0 var(--space-12);border-bottom:var(--border-width-sm) solid var(--color-border-default)}
+.zdx-command-search input{flex:1;height:var(--control-height-lg);border:0;background:transparent;color:inherit;font:inherit;outline:none}
+.zdx-command-search:focus-within{box-shadow:inset 0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-command [brncommandlist]{padding:var(--space-4)}
+.zdx-command-item{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left}
+.zdx-command-item[data-highlighted],.zdx-command-item[data-active]{background:var(--color-background-hover)}
+.zdx-command-item[data-hidden]{display:none}
+.zdx-menu-heading{padding:var(--space-6) var(--space-8);font-size:var(--font-size-sm);color:var(--color-text-subtle)}
+.zdx-shortcut{font-size:var(--font-size-sm);color:var(--color-text-subtle)}

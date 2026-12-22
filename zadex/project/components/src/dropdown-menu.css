@@ -1,0 +1,20 @@
+/* Vega style, from Spartan's style-vega.css, bound to Zadex tokens */
+.zdx-menu{display:flex;flex-direction:column;min-width:224px;padding:var(--space-4);margin:var(--space-4) 0;box-sizing:border-box;background:var(--color-background-raised);border-radius:var(--radius-lg);box-shadow:0 0 0 var(--border-width-sm) var(--color-border-overlay),var(--shadow-overlay);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+@media (prefers-reduced-motion:no-preference){.zdx-menu{animation:zdx-in .1s ease-out}}
+@keyframes zdx-in{from{opacity:0;transform:scale(.95)}}
+.zdx-menu-group{display:flex;flex-direction:column}
+.zdx-menu-item{position:relative;display:flex;align-items:center;gap:var(--space-8);width:100%;padding:var(--space-6) var(--space-8);border:0;border-radius:var(--radius-md);background:transparent;color:inherit;font:inherit;text-align:left;cursor:default;box-sizing:border-box;outline:none;user-select:none}
+.zdx-menu-item ng-icon{font-size:var(--icon-size-md);flex:none}
+.zdx-menu-item:hover,.zdx-menu-item:focus,.zdx-menu-item[aria-expanded=true]{background:var(--color-background-hover)}
+.zdx-menu-item:focus-visible{background:var(--color-background-pressed)}
+.zdx-menu-item[data-variant=destructive]{color:var(--color-text-danger)}
+.zdx-menu-item[data-variant=destructive]:hover,.zdx-menu-item[data-variant=destructive]:focus{background:var(--color-background-danger-subtle)}
+.zdx-menu-item[aria-disabled=true]{opacity:.48;pointer-events:none}
+.zdx-menu-item[data-inset],.zdx-menu-label[data-inset]{padding-left:var(--space-32)}
+.zdx-menu-check{padding-right:var(--space-32)}
+.zdx-menu-indicator{position:absolute;right:var(--space-8);display:none}
+.zdx-menu-check[aria-checked=true] .zdx-menu-indicator{display:flex}
+.zdx-menu-label{display:block;padding:var(--space-6) var(--space-8);font-size:var(--font-size-sm);line-height:var(--line-height-sm);font-weight:var(--font-weight-medium);color:var(--color-text-subtle)}
+.zdx-menu-separator{display:block;height:var(--border-width-sm);margin:var(--space-4) calc(-1 * var(--space-4));background:var(--color-border-default)}
+.zdx-menu-shortcut{margin-left:auto;padding-left:var(--space-20);font-size:var(--font-size-sm);letter-spacing:.1em;color:var(--color-text-subtle)}
+.zdx-menu-sub-indicator{margin-left:auto;display:flex}

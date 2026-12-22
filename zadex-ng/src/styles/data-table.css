@@ -1,0 +1,3 @@
+.zdx-sort{display:inline-flex;align-items:center;gap:var(--space-4);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);border:var(--border-width-sm) solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;outline:none;font-weight:var(--font-weight-medium)}
+.zdx-sort:hover{background:var(--color-background-hover)}
+.zdx-sort:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}

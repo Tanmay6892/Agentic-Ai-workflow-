@@ -1,0 +1,4 @@
+.zdx-collapsible{display:flex;flex-direction:column;gap:var(--space-8);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-box{padding:var(--space-8) var(--space-12);border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-md);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-collapsible-body{display:flex;flex-direction:column;gap:var(--space-8)}
+.zdx-collapsible-body[data-state=closed]{display:none}

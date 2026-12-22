@@ -1,0 +1,7 @@
+.zdx-input-group{display:flex;align-items:center;gap:var(--space-8);min-height:var(--control-height-md);padding:0 var(--space-6) 0 var(--space-10);border:var(--border-width-sm) solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-background-default);color:var(--color-text-default);box-shadow:var(--shadow-control);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);box-sizing:border-box;outline:none}
+.zdx-input-group:focus-within{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
+.zdx-input-group-input{flex:1;min-width:0;height:var(--control-height-sm);border:0;background:transparent;color:inherit;font:inherit;outline:none}
+.zdx-input-group-input::placeholder{color:var(--color-text-subtle)}
+.zdx-input-addon{display:inline-flex;align-items:center;color:var(--color-text-subtle);white-space:nowrap}
+.zdx-input-group ng-icon{font-size:var(--icon-size-md);color:var(--color-text-subtle)}
+.zdx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

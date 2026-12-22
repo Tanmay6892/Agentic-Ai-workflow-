@@ -1,0 +1,5 @@
+.d-col{display:flex;flex-direction:column;gap:var(--space-16);max-width:420px}
+.d-row{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:center}
+.d-wide{display:flex;flex-direction:column;gap:var(--space-16)}
+.d-note{font:var(--font-size-sm)/var(--line-height-sm) var(--font-sans);color:var(--color-text-subtle);margin:0}
+.d-label{display:flex;align-items:center;gap:var(--space-8);font:var(--font-size-md)/var(--line-height-md) var(--font-sans);color:var(--color-text-default)}

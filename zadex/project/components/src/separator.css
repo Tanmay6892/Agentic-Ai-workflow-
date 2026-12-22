@@ -1,0 +1,2 @@
+.zdx-separator{display:block;height:var(--border-width-sm);width:100%;background:var(--color-border-default)}
+.zdx-separator[data-orientation=vertical]{width:var(--border-width-sm);height:100%}

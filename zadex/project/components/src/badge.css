@@ -1,0 +1,8 @@
+.zdx-badge{display:inline-flex;align-items:center;gap:var(--space-4);height:var(--space-20);padding:0 var(--space-8);border:var(--border-width-sm) solid transparent;border-radius:var(--radius-full);font-family:var(--font-sans);font-size:var(--font-size-sm);line-height:var(--line-height-sm);font-weight:var(--font-weight-medium);white-space:nowrap}
+.zdx-badge ng-icon{font-size:var(--icon-size-sm)}
+.zdx-badge[data-variant=default]{background:var(--color-background-action-strong);color:var(--color-text-on-strong)}
+.zdx-badge[data-variant=secondary]{background:var(--color-background-neutral-subtle);color:var(--color-text-default)}
+.zdx-badge[data-variant=outline]{border-color:var(--color-border-default);color:var(--color-text-default)}
+.zdx-badge[data-variant=success]{background:var(--color-background-success-subtle);color:var(--color-text-success-strong)}
+.zdx-badge[data-variant=warning]{background:var(--color-background-warning-subtle);color:var(--color-text-warning-strong)}
+.zdx-badge[data-variant=destructive]{background:var(--color-background-danger-subtle);color:var(--color-text-danger)}

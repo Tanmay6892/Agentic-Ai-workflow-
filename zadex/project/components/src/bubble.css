@@ -1,0 +1,6 @@
+.zdx-bubble{position:relative;align-self:flex-start;max-width:80%;padding:var(--space-8) var(--space-12);border:var(--border-width-sm) solid transparent;border-radius:var(--radius-xl);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default);overflow-wrap:anywhere}
+.zdx-bubble[data-variant=muted]{background:var(--color-background-neutral-subtle)}
+.zdx-bubble[data-variant=default]{background:var(--color-background-action-strong);color:var(--color-text-on-strong)}
+.zdx-bubble[data-variant=outline]{border-color:var(--color-border-default)}
+.zdx-bubble[data-variant=destructive]{background:var(--color-background-danger-subtle);color:var(--color-text-danger)}
+.zdx-reactions{display:inline-block;margin-left:var(--space-8);padding:0 var(--space-6);border-radius:var(--radius-full);background:var(--color-background-raised);border:var(--border-width-sm) solid var(--color-border-default);font-size:var(--font-size-sm)}

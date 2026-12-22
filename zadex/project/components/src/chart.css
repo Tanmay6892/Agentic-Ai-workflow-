@@ -1,0 +1,6 @@
+.zdx-chart{display:block;position:relative;width:100%}
+.zdx-chart svg{display:block;width:100%;height:auto;font-family:var(--font-sans);font-size:var(--font-size-sm)}
+.zdx-chart text{fill:var(--color-text-subtle)}
+.zdx-chart-grid{stroke:var(--color-border-default);stroke-width:var(--border-width-sm)}
+.zdx-chart-bar,.zdx-chart-dot{fill:var(--color-background-action-strong)}
+.zdx-chart-line{fill:none;stroke:var(--color-background-action-strong);stroke-width:var(--ring-width-sm)}
