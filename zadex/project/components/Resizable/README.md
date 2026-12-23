@@ -40,4 +40,4 @@ The handle is a focusable separator moved with arrow keys.
 |---|---|
 | Color | color-border-default, color-border-focus |
 | Space and size | space-6 |
-| Shape, type and depth | border-width-sm, radius-lg |
+| Shape, type and depth | border-width-sm, radius-lg, size-180 |

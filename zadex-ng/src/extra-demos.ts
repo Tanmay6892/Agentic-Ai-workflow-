@@ -1,3 +1,4 @@
+import { columnFilteringFeature, columnVisibilityFeature, createColumnHelper, createFilteredRowModel, createPaginatedRowModel, createSortedRowModel, filterFn_includesString, injectTable, rowPaginationFeature, rowSelectionFeature, rowSortingFeature, sortFn_alphanumeric, sortFn_basic, tableFeatures } from '@tanstack/angular-table';
 import { HlmAlertDialogImports } from '@zadex/helm/alert-dialog';
 import { HlmAutocompleteImports } from '@zadex/helm/autocomplete';
 import { HlmCollapsibleImports } from '@zadex/helm/collapsible';
@@ -140,7 +141,7 @@ export class CalendarDemo { readonly date = signal<Date | undefined>(new Date(20
   imports: [HlmInputsImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col" style="min-height:380px"><label hlmLabel for="dp">Due date</label><hlm-date-picker buttonId="dp" [disabled]="disabled()" /></div>`,
+  template: `<div class="d-col" style="min-height:380px"><label hlmLabel for="dp">Due date</label><hlm-date-picker buttonId="dp" [disabled]="disabled()" /><label hlmLabel for="dpi">Start date (type or pick)</label><hlm-date-picker [disabled]="disabled()"><hlm-date-picker-input inputId="dpi" placeholder="YYYY-MM-DD" /></hlm-date-picker></div>`,
 })
 export class DatePickerDemo { readonly disabled = input(false); }
 
@@ -272,7 +273,7 @@ export class ChartDemo { readonly type = input<'bar' | 'line'>('bar'); readonly 
   imports: [HlmContentImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col" style="max-width:520px"><hlm-code-block title="button.html" [code]="code" /></div>`,
+  template: `<div class="d-col" style="max-width:520px"><hlm-code-block title="button.html" [code]="code" [lineNumbers]="true" [highlighted]="[2]" /></div>`,
 })
 export class CodeBlockDemo { readonly code = '<button hlmBtn>Save changes</button>\n<button hlmBtn variant="outline">Cancel</button>'; }
 
@@ -285,28 +286,40 @@ export class CodeBlockDemo { readonly code = '<button hlmBtn>Save changes</butto
 })
 export class CollapsibleDemo {  }
 
+const tableFeatureSet = tableFeatures({
+  columnFilteringFeature, columnVisibilityFeature, rowPaginationFeature, rowSelectionFeature, rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(), paginatedRowModel: createPaginatedRowModel(), sortedRowModel: createSortedRowModel(),
+  filterFns: { includesString: filterFn_includesString }, sortFns: { alphanumeric: sortFn_alphanumeric, basic: sortFn_basic },
+});
+type Project = { name: string; owner: string; files: number };
+const column = createColumnHelper<typeof tableFeatureSet, Project>();
+const projectColumns = column.columns([
+  column.accessor('name', { header: 'Project', filterFn: 'includesString', sortFn: 'alphanumeric' }),
+  column.accessor('owner', { header: 'Owner', sortFn: 'alphanumeric' }),
+  column.accessor('files', { header: 'Files', sortFn: 'basic' }),
+]);
+
 @Component({
   selector: 'zdx-demo-datatable',
   imports: [HlmContentImports, HlmDataImports, HlmFormImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-wide"><input hlmInput type="search" aria-label="Filter projects" placeholder="Filter by project" style="max-width:240px" (input)="q.set($any($event.target).value); page.set(0)" />
- <div hlmTableContainer aria-label="Projects"><table hlmTable><thead><tr><th scope="col"><hlm-checkbox inputId="all" [checked]="allChecked()" [indeterminate]="someChecked()" (checkedChange)="toggleAll($event)" /><label for="all" class="zdx-sr">Select all on this page</label></th>
-  @for (c of cols; track c.k) {<th scope="col" [class.num]="c.k === 'f'" [attr.aria-sort]="sort() === c.k ? (asc() ? 'ascending' : 'descending') : null"><button type="button" class="zdx-sort" (click)="by(c.k)">{{ c.t }}<ng-icon [name]="sort() !== c.k ? 'phosphorCaretUpDown' : asc() ? 'phosphorCaretUp' : 'phosphorCaretDown'" /></button></th>}</tr></thead>
-  <tbody>@for (r of visible(); track r.n) {<tr [attr.aria-selected]="picked().has(r.n)"><td><hlm-checkbox [inputId]="'r' + r.n" [checked]="picked().has(r.n)" (checkedChange)="toggle(r.n, $event)" /><label [for]="'r' + r.n" class="zdx-sr">Select {{ r.n }}</label></td><td>{{ r.n }}</td><td>{{ r.o }}</td><td class="num">{{ r.f }}</td></tr>} @empty {<tr><td colspan="4">No matching projects.</td></tr>}</tbody></table></div>
- <div class="d-row" style="justify-content:space-between"><span class="d-note" role="status">{{ picked().size }} of {{ rows.length }} selected</span><span class="d-row"><button hlmBtn variant="outline" size="sm" [disabled]="page() === 0" (click)="page.set(page() - 1)">Previous</button><button hlmBtn variant="outline" size="sm" [disabled]="page() >= pages() - 1" (click)="page.set(page() + 1)">Next</button></span></div></div>`,
+  template: `<div class="d-wide"><div class="d-row" style="justify-content:space-between"><input hlmInput type="search" aria-label="Filter projects" placeholder="Filter by project" style="max-width:240px" (input)="filter($any($event.target).value)" />
+   <div class="d-row" role="group" aria-label="Visible columns">@for (c of hideable; track c) {<button hlmBtn variant="outline" size="sm" [attr.aria-pressed]="table.getColumn(c)!.getIsVisible()" (click)="table.getColumn(c)!.toggleVisibility()">@if (table.getColumn(c)!.getIsVisible()) {<ng-icon name="phosphorCheck" />}{{ titles[c] }}</button>}</div></div>
+ <div hlmTableContainer aria-label="Projects"><table hlmTable><thead><tr><th scope="col" style="width:var(--space-40)"><hlm-checkbox inputId="all" [checked]="table.getIsAllPageRowsSelected()" [indeterminate]="!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()" (checkedChange)="table.toggleAllPageRowsSelected($event)" /><label for="all" class="zdx-sr">Select all on this page</label></th>
+  @for (c of columnIds; track c) {@if (table.getColumn(c)!.getIsVisible()) {<th scope="col" [class.num]="c === 'files'" [attr.aria-sort]="ariaSort(c)"><button type="button" class="zdx-sort" (click)="table.getColumn(c)!.toggleSorting()">{{ titles[c] }}<ng-icon [name]="!table.getColumn(c)!.getIsSorted() ? 'phosphorCaretUpDown' : table.getColumn(c)!.getIsSorted() === 'asc' ? 'phosphorCaretUp' : 'phosphorCaretDown'" /></button></th>}}</tr></thead>
+  <tbody>@for (row of table.getRowModel().rows; track row.id) {<tr [attr.aria-selected]="row.getIsSelected()"><td><hlm-checkbox [inputId]="'r' + row.id" [checked]="row.getIsSelected()" (checkedChange)="row.toggleSelected($event)" /><label [for]="'r' + row.id" class="zdx-sr">Select {{ row.original.name }}</label></td>
+    @for (cell of row.getVisibleCells(); track cell.id) {<td [class.num]="cell.column.id === 'files'">{{ cell.getValue() }}</td>}</tr>} @empty {<tr><td colspan="4">No matching projects.</td></tr>}</tbody></table></div>
+ <div class="d-row" style="justify-content:space-between"><span class="d-note" role="status">{{ table.getSelectedRowModel().rows.length }} of {{ data().length }} selected</span><span class="d-row"><button hlmBtn variant="outline" size="sm" [disabled]="!table.getCanPreviousPage()" (click)="table.previousPage()">Previous</button><button hlmBtn variant="outline" size="sm" [disabled]="!table.getCanNextPage()" (click)="table.nextPage()">Next</button></span></div></div>`,
 })
-export class DataTableDemo { readonly cols = [{ k: 'n' as const, t: 'Project' }, { k: 'o' as const, t: 'Owner' }, { k: 'f' as const, t: 'Files' }];
-  readonly rows = [{ n: 'Atlas', o: 'Asha Rao', f: 12 }, { n: 'Borealis', o: 'Dev Shah', f: 8 }, { n: 'Cirrus', o: 'Mina Cho', f: 3 }, { n: 'Delta', o: 'Leo Grant', f: 21 }, { n: 'Ember', o: 'Asha Rao', f: 5 }, { n: 'Fjord', o: 'Dev Shah', f: 17 }];
-  readonly q = signal(''); readonly sort = signal<'n' | 'o' | 'f'>('n'); readonly asc = signal(true); readonly page = signal(0); readonly picked = signal(new Set<string>());
-  readonly filtered = computed(() => { const k = this.sort(), s = this.asc() ? 1 : -1; return this.rows.filter((r) => r.n.toLowerCase().includes(this.q().toLowerCase())).sort((a, b) => (a[k] > b[k] ? s : a[k] < b[k] ? -s : 0)); });
-  readonly pages = computed(() => Math.max(1, Math.ceil(this.filtered().length / 4)));
-  readonly visible = computed(() => this.filtered().slice(this.page() * 4, this.page() * 4 + 4));
-  readonly allChecked = computed(() => this.visible().length > 0 && this.visible().every((r) => this.picked().has(r.n)));
-  readonly someChecked = computed(() => !this.allChecked() && this.visible().some((r) => this.picked().has(r.n)));
-  by(k: 'n' | 'o' | 'f') { this.asc.set(this.sort() === k ? !this.asc() : true); this.sort.set(k); }
-  toggle(n: string, on: boolean) { const s = new Set(this.picked()); on ? s.add(n) : s.delete(n); this.picked.set(s); }
-  toggleAll(on: boolean) { const s = new Set(this.picked()); this.visible().forEach((r) => (on ? s.add(r.n) : s.delete(r.n))); this.picked.set(s); } }
+export class DataTableDemo {
+  readonly columnIds = ['name', 'owner', 'files'] as const; readonly hideable = ['owner', 'files'] as const;
+  readonly titles = { name: 'Project', owner: 'Owner', files: 'Files' };
+  readonly data = signal<Project[]>([{ name: 'Atlas', owner: 'Asha Rao', files: 12 }, { name: 'Borealis', owner: 'Dev Shah', files: 8 }, { name: 'Cirrus', owner: 'Mina Cho', files: 3 }, { name: 'Delta', owner: 'Leo Grant', files: 21 }, { name: 'Ember', owner: 'Asha Rao', files: 5 }, { name: 'Fjord', owner: 'Dev Shah', files: 17 }]);
+  readonly table = injectTable(() => ({ features: tableFeatureSet, columns: projectColumns, data: this.data(), initialState: { pagination: { pageIndex: 0, pageSize: 4 } } }));
+  filter(v: string) { this.table.getColumn('name')!.setFilterValue(v); this.table.setPageIndex(0); }
+  ariaSort(id: string) { const d = this.table.getColumn(id)!.getIsSorted(); return d ? (d === 'asc' ? 'ascending' : 'descending') : null; }
+}
 
 @Component({
   selector: 'zdx-demo-item',
@@ -341,7 +354,7 @@ export class ResizableDemo {  }
   imports: [HlmContentImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><div hlmScrollArea aria-label="Versions" style="height:180px">@for (v of versions; track v) {<div class="zdx-scroll-row">{{ v }}</div>}</div></div>`,
+  template: `<div class="d-col"><ng-scrollbar hlmScrollArea aria-label="Versions" style="height:var(--size-180)">@for (v of versions; track v) {<div class="zdx-scroll-row">{{ v }}</div>}</ng-scrollbar></div>`,
 })
 export class ScrollAreaDemo { readonly versions = Array.from({ length: 20 }, (_, i) => 'Version 2.' + (20 - i)); }
 

@@ -41,4 +41,4 @@ The icon is decorative; the heading carries the message.
 |---|---|
 | Color | color-background-neutral-subtle, color-border-default, color-text-default, color-text-subtle |
 | Space and size | control-height-lg, icon-size-md, space-12, space-32, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-lg, font-size-md, font-weight-medium, line-height-lg, line-height-md, radius-lg, radius-xl |
+| Shape, type and depth | border-width-sm, font-sans, font-size-lg, font-size-md, font-weight-medium, line-height-lg, line-height-md, radius-lg, radius-xl, size-360 |

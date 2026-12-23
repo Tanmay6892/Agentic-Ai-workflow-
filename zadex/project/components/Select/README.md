@@ -8,9 +8,9 @@ import { HlmFormImports } from '@zadex/helm/forms';
 
 ```html
 <div hlmSelect [value]="role()" (valueChange)="role.set($event)">
-  <hlm-select-trigger buttonId="role"><span brnSelectValue placeholder="Choose a role"></span></hlm-select-trigger>
-  <div *brnPopoverContent class="zdx-select-content" brnSelectContent>
-    <div brnSelectList><hlm-select-item value="Designer">Designer</hlm-select-item></div>
+  <hlm-select-trigger buttonId="role"><span hlmSelectValue placeholder="Choose a role"></span></hlm-select-trigger>
+  <div *hlmSelectPortal hlmSelectContent>
+    <div hlmSelectList><hlm-select-item value="Designer">Designer</hlm-select-item></div>
   </div>
 </div>
 ```
@@ -44,4 +44,4 @@ Arrow keys move, Enter selects, Escape closes and returns focus. Connect a label
 |---|---|
 | Color | color-background-default, color-background-hover, color-background-raised, color-border-danger-strong, color-border-focus, color-border-overlay, color-border-strong, color-ring-danger, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | control-height-md, icon-size-md, space-10, space-4, space-6, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, radius-md, ring-width-md, shadow-control, shadow-overlay |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, opacity-48, radius-lg, radius-md, ring-width-md, shadow-control, shadow-overlay, size-200 |

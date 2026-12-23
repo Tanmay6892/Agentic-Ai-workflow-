@@ -1,3 +1,3 @@
 .zdx-native-select{width:100%;height:var(--control-height-md);padding:0 var(--space-8);cursor:pointer;border:var(--border-width-sm) solid var(--color-border-strong);border-radius:var(--radius-lg);background:var(--color-background-default);color:var(--color-text-default);box-shadow:var(--shadow-control);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);box-sizing:border-box;outline:none}
 .zdx-native-select:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
-.zdx-native-select:disabled{opacity:.48;cursor:not-allowed}
+.zdx-native-select:disabled{opacity:var(--opacity-48);cursor:not-allowed}

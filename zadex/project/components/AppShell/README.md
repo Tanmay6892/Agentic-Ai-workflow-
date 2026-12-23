@@ -41,4 +41,4 @@ Uses header, nav and main landmarks. The toggle reports aria-expanded.
 |---|---|
 | Color | color-background-default, color-border-default, color-text-default |
 | Space and size | control-height-md, space-12, space-16, space-20, space-24 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-xl |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-xl, size-360 |

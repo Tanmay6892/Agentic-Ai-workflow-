@@ -1,2 +1,2 @@
-.zdx-tooltip{position:relative;display:inline-block;width:max-content;max-width:240px;padding:var(--space-6) var(--space-10);border-radius:var(--radius-md);background:var(--color-background-inverse);color:var(--color-text-inverse);font-family:var(--font-sans);font-size:var(--font-size-sm);line-height:var(--line-height-sm)}
+.zdx-tooltip{position:relative;display:inline-block;width:max-content;max-width:var(--size-240);padding:var(--space-6) var(--space-10);border-radius:var(--radius-md);background:var(--color-background-inverse);color:var(--color-text-inverse);font-family:var(--font-sans);font-size:var(--font-size-sm);line-height:var(--line-height-sm)}
 .zdx-tooltip-arrow{display:none}

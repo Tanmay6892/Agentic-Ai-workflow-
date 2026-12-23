@@ -45,4 +45,4 @@ The content is a live log.
 |---|---|
 | Color | color-background-raised, color-border-default, color-border-focus, color-ring-focus, color-text-default |
 | Space and size | control-height-sm, space-12 |
-| Shape, type and depth | border-width-sm, radius-full, radius-lg, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, radius-full, radius-lg, ring-width-md, shadow-control, size-280 |

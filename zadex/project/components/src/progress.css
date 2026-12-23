@@ -1,6 +1,6 @@
 .zdx-progress-host{display:block;width:100%}
 .zdx-progress{display:block;position:relative;height:var(--space-6);overflow:hidden;border-radius:var(--radius-full);background:var(--color-background-pressed)}
-.zdx-progress-bar{display:block;height:100%;background:var(--color-background-action-strong);border-radius:var(--radius-full);transition:width .3s}
-.zdx-progress-bar[data-indeterminate]{animation:zdx-slide 1.2s ease-in-out infinite}
+.zdx-progress-bar{display:block;height:100%;background:var(--color-background-action-strong);border-radius:var(--radius-full);transition:width var(--duration-slow)}
+.zdx-progress-bar[data-indeterminate]{animation:zdx-slide var(--duration-slide) ease-in-out infinite}
 @keyframes zdx-slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){.zdx-progress-bar{animation:none;transition:none}}

@@ -1,6 +1,1 @@
-.zdx-chart{display:block;position:relative;width:100%}
-.zdx-chart svg{display:block;width:100%;height:auto;font-family:var(--font-sans);font-size:var(--font-size-sm)}
-.zdx-chart text{fill:var(--color-text-subtle)}
-.zdx-chart-grid{stroke:var(--color-border-default);stroke-width:var(--border-width-sm)}
-.zdx-chart-bar,.zdx-chart-dot{fill:var(--color-background-action-strong)}
-.zdx-chart-line{fill:none;stroke:var(--color-background-action-strong);stroke-width:var(--ring-width-sm)}
+.zdx-chart{display:block;position:relative;width:100%;font-family:var(--font-sans);font-size:var(--font-size-sm);color:var(--color-text-default);--ts-chart-tooltip-background:var(--color-background-raised);--ts-chart-tooltip-color:var(--color-text-default);--ts-chart-tooltip-border:var(--border-width-sm) solid var(--color-border-default);--ts-chart-focus-fill:var(--color-background-default);--ts-chart-crosshair-label-halo:var(--color-background-default);--ts-chart-crosshair-marker-fill:var(--color-background-default)}

@@ -3,7 +3,7 @@
 .zdx-calendar-nav{display:inline-flex;align-items:center;justify-content:center;width:var(--control-height-sm);height:var(--control-height-sm);border-radius:var(--radius-md);border:var(--border-width-sm) solid transparent;background:transparent;color:inherit;font:inherit;cursor:pointer;outline:none}
 .zdx-calendar-nav:hover{background:var(--color-background-hover)}
 .zdx-calendar-nav:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
-.zdx-calendar-nav:disabled{opacity:.48;pointer-events:none}
+.zdx-calendar-nav:disabled{opacity:var(--opacity-48);pointer-events:none}
 .zdx-calendar table{border-collapse:collapse}
 .zdx-calendar th{width:var(--control-height-sm);height:var(--control-height-xs);font-size:var(--font-size-sm);font-weight:var(--font-weight-regular);color:var(--color-text-subtle)}
 .zdx-calendar td{padding:var(--space-2) 0;text-align:center}
@@ -13,4 +13,4 @@
 .zdx-day[data-today]{background:var(--color-background-pressed)}
 .zdx-day[data-selected],.zdx-day[aria-selected=true]{background:var(--color-background-action-strong);color:var(--color-text-on-strong)}
 .zdx-day[data-outside]{color:var(--color-text-subtle)}
-.zdx-day:disabled{opacity:.48}
+.zdx-day:disabled{opacity:var(--opacity-48)}

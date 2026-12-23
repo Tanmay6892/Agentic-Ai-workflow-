@@ -3,5 +3,5 @@
 .zdx-page:hover{background:var(--color-background-hover)}
 .zdx-page[aria-current=page]{border-color:var(--color-border-default);background:var(--color-background-default);box-shadow:var(--shadow-control)}
 .zdx-page:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
-.zdx-page:disabled{opacity:.48;pointer-events:none}
+.zdx-page:disabled{opacity:var(--opacity-48);pointer-events:none}
 .zdx-page-gap{display:inline-block;width:var(--control-height-sm);text-align:center;color:var(--color-text-subtle)}

@@ -9,35 +9,37 @@ TOKENS = ROOT.parent / 'zadex/project/tokens.json'
 if not TOKENS.exists():
     TOKENS = ROOT.parent / 'project/tokens.json'
 
-def token_css():
+def token_css(theme='light'):
     tok = json.load(open(TOKENS))
     val = lambda v: f'var(--{v[1:-1]})' if v.startswith('{') else v
-    rows = [f"--{x['name']}:" + val(x['value'] if isinstance(x['value'], str) else x['value']['light'])
+    rows = [f"--{x['name']}:" + val(x['value'] if isinstance(x['value'], str) else x['value'][theme])
             for v in tok.values() if isinstance(v, dict) and 'tokens' in v for x in v['tokens']]
     rows += [f'--font-{k}:{v}' for k, v in tok['type']['families'].items()]
-    return ':root{' + ';'.join(rows) + '}'
+    return ':root{' + ';'.join(rows) + f';color-scheme:{theme}}}'
 
-CSS = token_css() + (OUT / 'bundle.css').read_text() + (ROOT / 'src/styles/demo.css').read_text()
+BASE_CSS = (OUT / 'bundle.css').read_text() + (ROOT / 'src/styles/demo.css').read_text()
+CSS = token_css() + BASE_CSS
+THEMES = {'light': CSS, 'dark': token_css('dark') + BASE_CSS}
 NAMES = [m['name'] for m in json.load(open(OUT / 'meta.json'))]
 results = []
 
 def check(name, ok, detail=''):
     results.append((name, bool(ok), detail))
 
-AXE_JS = "()=>axe.run(document.body,{runOnly:['wcag2a','wcag2aa']}).then(r=>r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].html.slice(0,80)))"
+AXE_JS = "()=>axe.run(document.body,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}).then(r=>r.violations.map(v=>v.id+' x'+v.nodes.length+' '+v.nodes[0].html.slice(0,80)))"
 DOC = '<!doctype html><html lang="en"><head><title>t</title></head><body><main></main></body></html>'
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
 
-    def page(name):
-        g = browser.new_page(viewport={'width': 1000, 'height': 800})
+    def page(name, theme='light', width=1000):
+        g = browser.new_page(viewport={'width': width, 'height': 800})
         g.set_default_timeout(3000)
         g.errors = []
         g.on('pageerror', lambda e: g.errors.append(str(e)[:120]))
         g.on('console', lambda m: m.type == 'error' and g.errors.append(m.text[:120]))
         g.set_content(DOC)
-        g.add_style_tag(content=CSS + 'body{background:var(--color-background-default);color:var(--color-text-default);font-family:var(--font-sans)}')
+        g.add_style_tag(content=THEMES[theme] + 'body{background:var(--color-background-default);color:var(--color-text-default);font-family:var(--font-sans)}')
         g.add_script_tag(path=str(OUT / 'bundle.js'))
         g.evaluate("n=>window.Zadex.mount(document.querySelector('main'),n)", name)
         g.wait_for_timeout(350)
@@ -46,8 +48,8 @@ with sync_playwright() as p:
 
     wait = lambda g: g.wait_for_timeout(400)
 
-    def run(name, component, fn):
-        g = page(component)
+    def run(name, component, fn, theme='light', width=1000):
+        g = page(component, theme, width)
         try:
             detail = fn(g)
             ok = all(detail.values()) and not g.errors
@@ -57,8 +59,11 @@ with sync_playwright() as p:
         g.close()
 
     # 1. every preview renders without errors and passes axe
+    for theme in THEMES:
+        for n in NAMES:
+            run(f'render+axe {theme} {n}', n, lambda g: (lambda v: {'axe ' + '; '.join(v): not v})(g.evaluate(AXE_JS)), theme)
     for n in NAMES:
-        run(f'render+axe {n}', n, lambda g: (lambda v: {'axe ' + '; '.join(v): not v})(g.evaluate(AXE_JS)))
+        run(f'reflow 320px {n}', n, lambda g: {'no sideways scroll': g.evaluate('document.documentElement.scrollWidth') <= 321}, width=320)
 
     # 2. overlays: keyboard open, focus, name, Escape, focus return
     for n, trigger, panel in [
@@ -78,7 +83,8 @@ with sync_playwright() as p:
             d['escape closes'] = g.locator(panel).count() == 0
             d['focus returns'] = t.evaluate('e=>e===document.activeElement')
             return d
-        run(f'overlay {n}', n, overlay)
+        for theme in THEMES:
+            run(f'overlay {theme} {n}', n, overlay, theme)
 
     # 3. keyboard and pointer behaviour
     def tabs(g):
@@ -143,6 +149,31 @@ with sync_playwright() as p:
     def scroller(g):
         v = g.locator('[hlmmessagescrollerviewport]'); g.get_by_role('button', name='Add message').click(); wait(g)
         return {'follows newest': v.evaluate('e=>e.scrollHeight-e.scrollTop-e.clientHeight<8')}
+    def datatable_full(g):
+        cell = lambda: g.locator('tbody tr').first.locator('td').nth(1).inner_text().strip()
+        first = cell(); files = g.locator('thead button', has_text='Files'); files.click(); wait(g); desc = cell(); files.click(); wait(g); asc = cell()
+        g.get_by_role('group', name='Visible columns').get_by_role('button', name='Owner').click(); wait(g); hidden = g.locator('thead th').count() == 3
+        g.get_by_role('searchbox').fill('atl'); wait(g); filtered = g.locator('tbody tr').count() == 1
+        g.get_by_role('searchbox').fill('zzz'); wait(g)
+        return {'sorts both ways': first == 'Atlas' and desc == 'Delta' and asc == 'Cirrus', 'hides a column': hidden, 'filters': filtered, 'empty state': g.get_by_text('No matching projects.').count() == 1}
+    def datepicker_input(g):
+        i = g.locator('#dpi'); i.fill('2026-12-05'); i.press('Tab'); wait(g)
+        g.locator('hlm-date-picker-input button').last.click(); wait(g)
+        d = {'calendar opens from input': g.locator('.zdx-popover').count() == 1}
+        sel = g.locator('.cdk-overlay-container [aria-selected=true]')
+        d['typed date is selected'] = sel.count() > 0 and sel.first.inner_text().strip() == '5'
+        g.locator('.cdk-overlay-container button.zdx-day', has_text=re.compile('^18$')).click(); wait(g)
+        d['pick writes to input'] = i.input_value() == '18 Dec 2026'
+        return d
+    def chart(g):
+        return {'draws': g.locator('hlm-chart svg rect, hlm-chart svg path').count() >= 6, 'data table': g.locator('hlm-chart table tr').count() >= 6}
+    def scrollarea(g):
+        g.keyboard.press('Tab'); g.keyboard.press('PageDown'); wait(g)
+        return {'keyboard scrolls': g.evaluate("()=>[...document.querySelectorAll('ng-scrollbar, ng-scrollbar *')].some(e=>e.scrollTop>0)")}
+    def codeblock(g):
+        return {'line numbers': g.locator('.zdx-code-pre').count() == 1, 'highlighted line': g.locator('.zdx-code-pre [data-variant=highlighted]').count() == 1}
+    for n, f in [('DataTable', datatable_full), ('DatePicker', datepicker_input), ('Chart', chart), ('ScrollArea', scrollarea), ('CodeBlock', codeblock)]:
+        run(f'behaviour {n} full', n, f)
     for n, f in [('Tabs', tabs), ('Accordion', accordion), ('RadioGroup', radio), ('Combobox', combo), ('Autocomplete', combo), ('Command', command),
                  ('ContextMenu', context), ('Menubar', menubar), ('NavigationMenu', navmenu), ('Tooltip', tooltip), ('HoverCard', hovercard), ('Calendar', calendar),
                  ('InputOtp', otp), ('Carousel', carousel), ('DataTable', datatable), ('Toast', toast), ('Questionnaire', questionnaire), ('Resizable', resizable),
@@ -210,7 +241,7 @@ for n in NAMES:
     html = ' '.join(re.findall(r'```html\n(.*?)```', md, re.S))
     if not imports:
         bad.append(f'{n}: no import line')
-    if re.search(r'[\s<*\[]brn[A-Z-]', html) and n not in ('Accordion', 'Select'):
+    if re.search(r'[\s<*\[]brn[A-Z-]', html):
         bad.append(f'{n}: snippet uses brain directly')
     for token in set(re.findall(r'<(hlm-[\w-]+)', html) + re.findall(r'[\s*\[](hlm[A-Z]\w*)', html)):
         if not re.search(rf'(^|[\s\[,]){token}([\s\],:\[]|$)', selectors):

@@ -37,4 +37,4 @@ Native textarea with a label. Put the limit in the description so it is announce
 |---|---|
 | Color | color-background-default, color-border-danger-strong, color-border-focus, color-border-strong, color-ring-danger, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | space-10, space-32, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, opacity-48, radius-lg, ring-width-md, shadow-control |

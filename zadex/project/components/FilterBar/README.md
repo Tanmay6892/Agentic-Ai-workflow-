@@ -41,4 +41,4 @@ Role search. The count is a status, so changes are announced.
 |---|---|
 | Color | color-background-default, color-background-hover, color-border-focus, color-border-strong, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | control-height-sm, space-10, space-6, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-full, ring-width-md |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-full, ring-width-md, size-220 |

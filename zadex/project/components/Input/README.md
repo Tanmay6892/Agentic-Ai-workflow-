@@ -41,5 +41,5 @@ Native input. Link help and error text with aria-describedby. Invalid sets aria-
 | Part | Tokens |
 |---|---|
 | Color | color-background-default, color-border-danger-strong, color-border-focus, color-border-strong, color-ring-danger, color-ring-focus, color-text-default, color-text-subtle |
-| Space and size | control-height-md, space-10, space-4 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, ring-width-md, shadow-control |
+| Space and size | control-height-md, space-10, space-4, space-8 |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, opacity-48, radius-lg, ring-width-md, shadow-control |

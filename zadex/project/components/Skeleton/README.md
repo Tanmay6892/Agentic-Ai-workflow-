@@ -35,4 +35,4 @@ Blocks are hidden from screen readers; label the wrapper. Reduced motion stops t
 | Part | Tokens |
 |---|---|
 | Color | color-background-pressed |
-| Shape, type and depth | radius-md |
+| Shape, type and depth | duration-pulse, easing-pulse, opacity-48, radius-md |

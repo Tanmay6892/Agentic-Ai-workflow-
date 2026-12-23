@@ -4,8 +4,8 @@
 .zdx-accordion-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) 0;border:var(--border-width-sm) solid transparent;border-radius:var(--radius-md);background:transparent;color:inherit;font:inherit;font-weight:var(--font-weight-medium);text-align:left;cursor:pointer;outline:none}
 .zdx-accordion-trigger:hover span{text-decoration:underline}
 .zdx-accordion-trigger:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
-.zdx-accordion-trigger ng-icon{font-size:var(--icon-size-md);color:var(--color-text-subtle);transition:transform .2s}
+.zdx-accordion-trigger ng-icon{font-size:var(--icon-size-md);color:var(--color-text-subtle);transition:transform var(--duration-moderate)}
 .zdx-accordion-trigger[aria-expanded=true] ng-icon{transform:rotate(180deg)}
 .zdx-accordion-body{padding:0 0 var(--space-16);color:var(--color-text-subtle)}
-.zdx-accordion brn-accordion-content{display:block;height:var(--brn-accordion-content-height);transition:height .2s}
+.zdx-accordion brn-accordion-content{display:block;height:var(--brn-accordion-content-height);transition:height var(--duration-moderate)}
 .zdx-accordion brn-accordion-content[data-state=closed]{height:0}

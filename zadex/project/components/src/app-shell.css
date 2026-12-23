@@ -1,4 +1,4 @@
-.zdx-shell{display:flex;flex-direction:column;min-height:360px;overflow:hidden;border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-xl);background:var(--color-background-default);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
+.zdx-shell{display:flex;flex-direction:column;min-height:var(--size-360);overflow:hidden;border:var(--border-width-sm) solid var(--color-border-default);border-radius:var(--radius-xl);background:var(--color-background-default);font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
 .zdx-shell-header{display:flex;align-items:center;gap:var(--space-12);height:calc(var(--control-height-md) + var(--space-20));padding:0 var(--space-16);border-bottom:var(--border-width-sm) solid var(--color-border-default)}
 .zdx-shell-body{display:flex;flex:1;min-height:0}
 .zdx-shell-body>.zdx-sidebar{border-right:var(--border-width-sm) solid var(--color-border-default);flex:none}

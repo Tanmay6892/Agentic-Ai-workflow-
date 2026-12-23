@@ -39,4 +39,4 @@ Links in a labelled nav; the current one has aria-current page.
 |---|---|
 | Color | color-background-pressed, color-background-subtle, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | control-height-sm, icon-size-md, space-16, space-2, space-8 |
-| Shape, type and depth | font-sans, font-size-md, font-size-sm, font-weight-medium, line-height-md, radius-md, ring-width-md |
+| Shape, type and depth | font-sans, font-size-md, font-size-sm, font-weight-medium, line-height-md, radius-md, ring-width-md, size-240 |

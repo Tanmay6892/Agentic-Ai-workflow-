@@ -1,10 +1,11 @@
 // Zadex helm layer. Behaviour: @spartan-ng/brain or Angular CDK.
-import { Component, Directive, computed, forwardRef, input, model, signal } from '@angular/core';
+import { Component, Directive, computed, forwardRef, input, model, signal, viewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { phosphorCaretLeft, phosphorCaretRight, phosphorMinus, phosphorCalendarBlank } from '@ng-icons/phosphor-icons/regular';
+import { phosphorCaretLeft, phosphorCaretRight, phosphorMinus, phosphorCalendarBlank, phosphorX } from '@ng-icons/phosphor-icons/regular';
 
 
+import { BrnDateInput, injectBrnDatePicker, provideBrnDatePicker, provideBrnDatePickerTrigger, type BrnDatePickerBase } from '@spartan-ng/brain/date-picker';
 import { BrnPopover, BrnPopoverContent, BrnPopoverTrigger, provideBrnPopoverConfig } from '@spartan-ng/brain/popover';
 import { BrnSlider, BrnSliderRange, BrnSliderThumb, BrnSliderTrack } from '@spartan-ng/brain/slider';
 import { BrnToggle } from '@spartan-ng/brain/toggle';
@@ -102,21 +103,69 @@ export class HlmCalendar extends HlmValueAccessor<Date | null | undefined> {
   weekday(i: number) { return ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][i]; }
 }
 
+/** Button that opens the picker. Project it into hlm-date-picker, or omit it to get this one by default. */
 @Component({
-  selector: 'hlm-date-picker',
-  imports: [BrnPopover, BrnPopoverTrigger, BrnPopoverContent, HlmCalendar, NgIcon],
-  providers: [valueAccessor(() => HlmDatePicker), provideBrnPopoverConfig({ align: 'start', sideOffset: 4 }), provideIcons({ phosphorCalendarBlank })],
-  template: `<brn-popover #p="brnPopover">
-    <button brnPopoverTrigger type="button" class="zdx-date-trigger" [id]="buttonId()" [disabled]="disabled() || formDisabled()" (blur)="onTouched()"><ng-icon name="phosphorCalendarBlank" />{{ label() }}</button>
-    <div *brnPopoverContent="let ctx" class="zdx-popover zdx-popover-flush"><hlm-calendar [date]="date()" (dateChange)="select($event); p.close()" /></div>
-  </brn-popover>`,
+  selector: 'hlm-date-picker-trigger',
+  imports: [BrnPopoverTrigger, NgIcon],
+  providers: [provideIcons({ phosphorCalendarBlank }), provideBrnDatePickerTrigger(HlmDatePickerTrigger)],
+  host: { class: 'zdx-contents' },
+  template: `<button [brnPopoverTriggerFor]="picker.popover()" type="button" class="zdx-date-trigger" [id]="buttonId()" [disabled]="picker.disabledState()" (blur)="picker.touched?.()"><ng-icon name="phosphorCalendarBlank" />{{ picker.formattedDate() ?? placeholder() }}</button>`,
 })
-export class HlmDatePicker extends HlmValueAccessor<Date | null | undefined> {
-  writeValue(v: Date | null | undefined) { this.date.set(v ?? undefined); }
-  select(v: Date | undefined) { this.date.set(v); this.onChange(v ?? null); }
-  readonly date = model<Date | undefined>(undefined);
-  readonly buttonId = input(`zdx-date-${nextDateId++}`); readonly placeholder = input('Pick a date'); readonly disabled = input(false);
-  readonly label = computed(() => this.date()?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) ?? this.placeholder());
+export class HlmDatePickerTrigger {
+  readonly picker = injectBrnDatePicker<Date>();
+  readonly buttonId = input(`zdx-date-${nextDateId++}`); readonly placeholder = input('Pick a date');
+  readonly triggerId = this.buttonId;
 }
 
-export const HlmInputsImports = [HlmButtonGroup, HlmInputGroup, HlmInputGroupAddon, HlmInputGroupInput, HlmLabel, HlmNativeSelect, HlmToggle, HlmToggleGroup, HlmToggleGroupItem, HlmSlider, HlmInputOtp, HlmCalendar, HlmDatePicker] as const;
+/** Typed date entry backed by BrnDateInput. Accepts YYYY-MM-DD or any date the browser can parse. */
+@Component({
+  selector: 'hlm-date-picker-input',
+  imports: [NgIcon],
+  providers: [provideIcons({ phosphorCalendarBlank, phosphorX })],
+  host: { class: 'zdx-input-group', '[attr.aria-label]': 'null' },
+  template: `<input #input class="zdx-input-group-input" [id]="inputId()" [value]="_inputValue()" [placeholder]="placeholder()" [disabled]="_disabled()" [attr.aria-label]="ariaLabel()"
+      (click)="_handleClick()" (keydown.arrowDown)="_open()" (keydown.enter)="_handleEnter($event)" (input)="_handleInputChange($event)" (focus)="_handleFocus()" (blur)="_handleBlur()" />
+    @if (_showClearButton()) {<button type="button" class="zdx-calendar-nav" [attr.aria-label]="clearAriaLabel()" [disabled]="_disabled()" (click)="_clear()"><ng-icon name="phosphorX" /></button>}
+    <button type="button" class="zdx-calendar-nav" [attr.aria-label]="calendarAriaLabel()" [disabled]="_disabled()" (click)="_popover().open()"><ng-icon name="phosphorCalendarBlank" /></button>`,
+})
+export class HlmDatePickerInput extends BrnDateInput<Date> {
+  protected parseValue(value: string): Date | null {
+    const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    const d = iso ? new Date(+iso[1], +iso[2] - 1, +iso[3]) : new Date(value);
+    return value.trim() && !Number.isNaN(d.getTime()) ? d : null;
+  }
+  protected formatInputValue(d: Date) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+}
+
+@Component({
+  selector: 'hlm-date-picker',
+  imports: [BrnPopover, BrnPopoverContent, HlmCalendar, HlmDatePickerTrigger],
+  providers: [valueAccessor(() => HlmDatePicker), provideBrnDatePicker(HlmDatePicker), provideBrnPopoverConfig({ align: 'start', sideOffset: 4 })],
+  host: { class: 'zdx-date' },
+  template: `<brn-popover #p="brnPopover">
+    <ng-content><hlm-date-picker-trigger [buttonId]="buttonId()" [placeholder]="placeholder()" /></ng-content>
+    <div *brnPopoverContent="let ctx" class="zdx-popover zdx-popover-flush"><hlm-calendar [date]="date()" [min]="min()" [max]="max()" (dateChange)="select($event); p.close()" /></div>
+  </brn-popover>`,
+})
+export class HlmDatePicker extends HlmValueAccessor<Date | null | undefined> implements BrnDatePickerBase<Date> {
+  readonly popover = viewChild.required(BrnPopover);
+  readonly date = model<Date | undefined>(undefined);
+  readonly buttonId = input(`zdx-date-${nextDateId++}`); readonly placeholder = input('Pick a date'); readonly disabled = input(false);
+  readonly min = input<Date | undefined>(undefined); readonly max = input<Date | undefined>(undefined);
+  readonly disabledState = computed(() => this.disabled() || this.formDisabled());
+  readonly value = computed(() => this.date() ?? null);
+  readonly hasDate = computed(() => !!this.date());
+  readonly formattedDate = computed(() => this.date()?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }));
+  writeValue(v: Date | null | undefined) { this.date.set(v ?? undefined); }
+  updateDate(v: Date | null) {
+    if (this.disabledState()) return;
+    const min = this.min(), max = this.max();
+    const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const ok = v && !(min && day(v) < day(min)) && !(max && day(v) > day(max));
+    this.date.set(ok ? v : undefined); this.onChange(ok ? v : null);
+  }
+  select(v: Date | undefined) { this.updateDate(v ?? null); }
+  touched() { this.onTouched(); }
+}
+
+export const HlmInputsImports = [HlmButtonGroup, HlmInputGroup, HlmInputGroupAddon, HlmInputGroupInput, HlmLabel, HlmNativeSelect, HlmToggle, HlmToggleGroup, HlmToggleGroupItem, HlmSlider, HlmInputOtp, HlmCalendar, HlmDatePicker, HlmDatePickerTrigger, HlmDatePickerInput] as const;

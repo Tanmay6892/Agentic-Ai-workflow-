@@ -9,7 +9,8 @@ import { HlmDataImports } from '@zadex/helm/data';
 ```html
 <div hlmTableContainer>
   <table hlmTable>
-    <thead><tr><th aria-sort="ascending"><button class="zdx-sort">Project</button></th></tr></thead>
+    <thead><tr><th [attr.aria-sort]="sort()"><button class="zdx-sort" (click)="table.getColumn('name').toggleSorting()">Project</button></th></tr></thead>
+    <tbody>@for (row of table.getRowModel().rows; track row.id) {<tr><td>{{ row.original.name }}</td></tr>}</tbody>
   </table>
 </div>
 ```
@@ -32,7 +33,7 @@ import { HlmDataImports } from '@zadex/helm/data';
 
 ## Accessibility
 
-Sort headers are buttons with aria-sort. State here uses Angular signals, not TanStack.
+Sort headers are buttons with aria-sort. State, sorting, filtering, selection, column visibility and paging come from TanStack Table (injectTable).
 
 ## Tokens
 

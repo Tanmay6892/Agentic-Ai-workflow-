@@ -41,4 +41,4 @@ Shows on keyboard focus as well as hover. Keep the aria-label on the button.
 |---|---|
 | Color | color-background-inverse, color-text-inverse |
 | Space and size | space-10, space-6 |
-| Shape, type and depth | font-sans, font-size-sm, line-height-sm, radius-md |
+| Shape, type and depth | font-sans, font-size-sm, line-height-sm, radius-md, size-240 |

@@ -34,4 +34,4 @@ Role status with a name.
 |---|---|
 | Color | color-text-default |
 | Space and size | icon-size-md |
-| Shape, type and depth | radius-full, ring-width-sm |
+| Shape, type and depth | duration-rotate, radius-full, ring-width-sm |

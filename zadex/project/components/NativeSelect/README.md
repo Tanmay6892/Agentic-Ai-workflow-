@@ -34,4 +34,4 @@ Fully native. Connect a label.
 |---|---|
 | Color | color-background-default, color-border-focus, color-border-strong, color-ring-focus, color-text-default |
 | Space and size | control-height-md, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, opacity-48, radius-lg, ring-width-md, shadow-control |

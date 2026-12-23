@@ -34,4 +34,4 @@ Slider role; arrow keys step, Home and End jump.
 |---|---|
 | Color | color-background-action-strong, color-background-default, color-background-pressed, color-ring-focus |
 | Space and size | space-16, space-20, space-6 |
-| Shape, type and depth | border-width-sm, radius-full, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, opacity-48, radius-full, ring-width-md, shadow-control |

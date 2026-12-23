@@ -49,7 +49,9 @@ Phosphor Icons 2.1.1, regular weight (MIT licence). Default `icon-size-md`. In R
 - Data and content: Table, Card, Badge, Avatar, Accordion, Description list, Timeline, Empty state, Filter bar, Page header, Aspect ratio, Carousel, Chart, Code block, Collapsible, Data table, Item, Kbd, Resizable, Scroll area, Separator.
 - Conversation: Attachment, Bubble, Marker, Message, Message scroller, Trace.
 
-Simpler than stock Spartan: Chart is single-series SVG (not TanStack Charts), Data table uses Angular signals (not TanStack Table), Scroll area uses native scrollbars, Code block has no syntax highlighting. Toast is Sonner, Empty state is Empty, Sidebar nav is Sidebar.
+Built on the same libraries as stock Spartan: Chart on TanStack Charts, Data table on TanStack Table, Scroll area on ngx-scrollbar. Code block has no syntax highlighting, as in stock Spartan. Toast is Sonner, Empty state is Empty, Sidebar nav is Sidebar.
+
+Accessibility: automated axe checks (WCAG 2.2 AA rules) pass for all 70 components in light and dark, and no component scrolls sideways at 320px. Animation switches off with reduced-motion settings. Screen readers have not been tested by hand.
 
 State colours come from `color-background-hover`, `-pressed` and the `-strong-hover` / `-strong-pressed` tokens. Focus rings use `color-border-focus`. Control heights use `control-height-*`.
 

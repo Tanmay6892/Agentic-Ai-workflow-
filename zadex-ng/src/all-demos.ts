@@ -45,8 +45,8 @@ readonly disabled = input(false); readonly invalid = input(false); readonly n = 
   host: { style: 'display:block' },
   template: `<div class="d-col" style="min-height:260px"><div hlmField><label hlmFieldLabel for="role">Role</label>
  <div hlmSelect [value]="value()" (valueChange)="value.set($any($event))" [disabled]="disabled()">
-  <hlm-select-trigger buttonId="role" [invalid]="invalid()"><span brnSelectValue placeholder="Choose a role"></span></hlm-select-trigger>
-  <div *brnPopoverContent class="zdx-select-content" brnSelectContent><div brnSelectList>
+  <hlm-select-trigger buttonId="role" [invalid]="invalid()"><span hlmSelectValue placeholder="Choose a role"></span></hlm-select-trigger>
+  <div *hlmSelectPortal hlmSelectContent><div hlmSelectList>
    @for (r of roles; track r) {<hlm-select-item [value]="r">{{ r }}</hlm-select-item>}
    <hlm-select-item value="Owner" disabled>Owner</hlm-select-item>
   </div></div></div>
@@ -303,7 +303,7 @@ export class AvatarDemo {
   imports: [HlmDataImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><div hlmAccordion>@for (q of qa; track q.q) {<div hlmAccordionItem><hlm-accordion-trigger>{{ q.q }}</hlm-accordion-trigger><brn-accordion-content><div class="zdx-accordion-body">{{ q.a }}</div></brn-accordion-content></div>}</div></div>`,
+  template: `<div class="d-col"><div hlmAccordion>@for (q of qa; track q.q) {<div hlmAccordionItem><hlm-accordion-trigger>{{ q.q }}</hlm-accordion-trigger><hlm-accordion-content>{{ q.a }}</hlm-accordion-content></div>}</div></div>`,
 })
 export class AccordionDemo {
 readonly qa = [{ q: 'Can I change plans later?', a: 'Yes. Changes apply from the next billing date.' }, { q: 'Who can see my files?', a: 'Only the people you invite.' }, { q: 'How do I export data?', a: 'Open Settings and choose Export.' }];

@@ -1,5 +1,5 @@
 /* Vega style, from Spartan's style-vega.css, bound to Zadex tokens */
-.zdx-btn{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:var(--space-6);height:var(--control-height-md);padding:0 var(--space-10);border:var(--border-width-sm) solid transparent;border-radius:var(--radius-lg);background-clip:padding-box;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);font-weight:var(--font-weight-medium);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;box-sizing:border-box;outline:none;transition:all .15s}
+.zdx-btn{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:var(--space-6);height:var(--control-height-md);padding:0 var(--space-10);border:var(--border-width-sm) solid transparent;border-radius:var(--radius-lg);background-clip:padding-box;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);font-weight:var(--font-weight-medium);white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;box-sizing:border-box;outline:none;transition:all var(--duration-base)}
 .zdx-btn:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
 .zdx-btn:active:not([aria-haspopup]){transform:translateY(1px)}
 .zdx-btn ng-icon{font-size:var(--icon-size-md);flex:none;pointer-events:none}
@@ -26,7 +26,7 @@
 .zdx-btn[data-size=icon]{width:var(--control-height-md);height:var(--control-height-md);padding:0}
 .zdx-btn[data-size=icon-lg]{width:var(--control-height-lg);height:var(--control-height-lg);padding:0}
 .zdx-btn[data-size=xs] ng-icon,.zdx-btn[data-size=icon-xs] ng-icon{font-size:var(--icon-size-sm)}
-.zdx-btn:disabled,.zdx-btn[data-disabled=true],.zdx-btn[aria-disabled=true]{opacity:.48;pointer-events:none}
-.zdx-spinner{width:var(--icon-size-md);height:var(--icon-size-md);border:var(--ring-width-sm) solid currentColor;border-right-color:transparent;border-radius:50%;box-sizing:border-box;animation:zdx-spin .7s linear infinite}
+.zdx-btn:disabled,.zdx-btn[data-disabled=true],.zdx-btn[aria-disabled=true]{opacity:var(--opacity-48);pointer-events:none}
+.zdx-spinner{width:var(--icon-size-md);height:var(--icon-size-md);border:var(--ring-width-sm) solid currentColor;border-right-color:transparent;border-radius:50%;box-sizing:border-box;animation:zdx-spin var(--duration-spin) linear infinite}
 @keyframes zdx-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.zdx-spinner{animation:none}.zdx-btn{transition:none}}

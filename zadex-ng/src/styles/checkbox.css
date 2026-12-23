@@ -4,4 +4,4 @@
 .zdx-checkbox[aria-checked=true],.zdx-checkbox[aria-checked=mixed]{background:var(--color-background-action-strong);border-color:var(--color-background-action-strong)}
 .zdx-checkbox:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
 .zdx-checkbox[aria-invalid=true]{border-color:var(--color-border-danger-strong);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-danger)}
-.zdx-checkbox:disabled{opacity:.48;cursor:not-allowed}
+.zdx-checkbox:disabled{opacity:var(--opacity-48);cursor:not-allowed}

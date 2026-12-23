@@ -1,2 +1,2 @@
-.zdx-spin{display:inline-block;width:var(--icon-size-md);height:var(--icon-size-md);border-radius:var(--radius-full);border:var(--ring-width-sm) solid currentColor;border-right-color:transparent;color:var(--color-text-default);animation:zdx-rotate .8s linear infinite;box-sizing:border-box}
+.zdx-spin{display:inline-block;width:var(--icon-size-md);height:var(--icon-size-md);border-radius:var(--radius-full);border:var(--ring-width-sm) solid currentColor;border-right-color:transparent;color:var(--color-text-default);animation:zdx-rotate var(--duration-rotate) linear infinite;box-sizing:border-box}
 @keyframes zdx-rotate{to{transform:rotate(360deg)}}

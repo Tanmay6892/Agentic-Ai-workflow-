@@ -93,6 +93,19 @@ export class HlmSelectTrigger {
 })
 export class HlmSelectItem {}
 
+@Directive({ selector: '[hlmSelectValue]', hostDirectives: [{ directive: BrnSelectValue, inputs: ['placeholder'] }] })
+export class HlmSelectValue {}
+@Directive({ selector: '[hlmSelectPortal]', hostDirectives: [{ directive: BrnPopoverContent }] })
+export class HlmSelectPortal {}
+@Directive({ selector: '[hlmSelectContent]', hostDirectives: [BrnSelectContent], host: { class: 'zdx-select-content' } })
+export class HlmSelectContent {}
+@Directive({ selector: '[hlmSelectList]', hostDirectives: [BrnSelectList] })
+export class HlmSelectList {}
+@Directive({ selector: '[hlmSelectGroup]', hostDirectives: [BrnSelectGroup] })
+export class HlmSelectGroup {}
+@Directive({ selector: '[hlmSelectLabel]', hostDirectives: [BrnSelectLabel], host: { class: 'zdx-menu-heading' } })
+export class HlmSelectLabel {}
+
 /** Layout parts for labelled form controls. */
 @Directive({ selector: '[hlmField]', hostDirectives: [{ directive: BrnField, inputs: ['forceInvalid: invalid'] }], host: { class: 'zdx-field', '[attr.data-orientation]': 'orientation()', '[attr.data-invalid]': 'invalid() || null' } })
 export class HlmField { readonly orientation = input<'vertical' | 'horizontal'>('vertical'); readonly invalid = input(false); }
@@ -101,4 +114,4 @@ export class HlmField { readonly orientation = input<'vertical' | 'horizontal'>(
 @Directive({ selector: '[hlmFieldError]', host: { class: 'zdx-error', role: 'alert' } }) export class HlmFieldError {}
 
 export const HlmFormImports = [HlmInput, HlmTextarea, HlmCheckbox, HlmRadioGroup, HlmRadio, HlmSwitch, HlmSelect, HlmSelectTrigger, HlmSelectItem,
-  HlmField, HlmFieldLabel, HlmFieldDescription, HlmFieldError, BrnSelectValue, BrnSelectContent, BrnSelectList, BrnSelectGroup, BrnSelectLabel, BrnPopoverContent] as const;
+  HlmField, HlmFieldLabel, HlmFieldDescription, HlmFieldError, HlmSelectValue, HlmSelectPortal, HlmSelectContent, HlmSelectList, HlmSelectGroup, HlmSelectLabel] as const;

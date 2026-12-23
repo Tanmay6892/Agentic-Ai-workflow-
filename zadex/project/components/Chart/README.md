@@ -1,4 +1,4 @@
-A single-series bar or line chart.
+A single-series bar or line chart on TanStack Charts. For more series, use tanstack-chart with hlmChart and HLM_CHART_THEME.
 
 ## Usage
 
@@ -22,15 +22,15 @@ import { HlmContentImports } from '@zadex/helm/content';
 
 ## Don't
 
-- Don't use it for more than one series; this version supports one.
+- Don't pass several series to hlm-chart; compose them on tanstack-chart.
 
 ## Accessibility
 
-The SVG has a name and a hidden data table repeats the values.
+The chart has a name and a hidden data table repeats the values.
 
 ## Tokens
 
 | Part | Tokens |
 |---|---|
-| Color | color-background-action-strong, color-border-default, color-text-subtle |
-| Shape, type and depth | border-width-sm, font-sans, font-size-sm, ring-width-sm |
+| Color | color-background-default, color-background-raised, color-border-default, color-text-default |
+| Shape, type and depth | border-width-sm, font-sans, font-size-sm |

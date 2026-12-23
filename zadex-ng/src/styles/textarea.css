@@ -2,4 +2,4 @@
 .zdx-textarea::placeholder{color:var(--color-text-subtle)}
 .zdx-textarea:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
 .zdx-textarea[aria-invalid=true],.zdx-textarea[data-matches-spartan-invalid=true]{border-color:var(--color-border-danger-strong);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-danger)}
-.zdx-textarea:disabled{opacity:.48;cursor:not-allowed}
+.zdx-textarea:disabled{opacity:var(--opacity-48);cursor:not-allowed}

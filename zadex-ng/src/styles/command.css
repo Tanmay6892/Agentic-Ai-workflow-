@@ -8,3 +8,4 @@
 .zdx-command-item[data-hidden]{display:none}
 .zdx-menu-heading{padding:var(--space-6) var(--space-8);font-size:var(--font-size-sm);color:var(--color-text-subtle)}
 .zdx-shortcut{font-size:var(--font-size-sm);color:var(--color-text-subtle)}
+.zdx-command-item[data-highlighted] .zdx-shortcut,.zdx-command-item[data-active] .zdx-shortcut{color:var(--color-text-default)}

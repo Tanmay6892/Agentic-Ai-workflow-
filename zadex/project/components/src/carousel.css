@@ -1,5 +1,5 @@
 .zdx-carousel{display:block;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height-md);color:var(--color-text-default)}
 .zdx-carousel-viewport{overflow:hidden;border-radius:var(--radius-xl)}
 .zdx-carousel-track{display:flex}
-.zdx-carousel-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;height:180px;background:var(--color-background-neutral-subtle);font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold)}
+.zdx-carousel-slide{flex:0 0 100%;display:flex;align-items:center;justify-content:center;height:var(--size-180);background:var(--color-background-neutral-subtle);font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold)}
 .zdx-carousel-controls{display:flex;align-items:center;justify-content:center;gap:var(--space-12);padding-top:var(--space-12)}

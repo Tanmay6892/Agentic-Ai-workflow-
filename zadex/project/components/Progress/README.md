@@ -36,4 +36,4 @@ Role progressbar with a value. Reduced motion stops the animation.
 |---|---|
 | Color | color-background-action-strong, color-background-pressed |
 | Space and size | space-6 |
-| Shape, type and depth | radius-full |
+| Shape, type and depth | duration-slide, duration-slow, radius-full |

@@ -35,4 +35,4 @@ A labelled nav; the current page has aria-current and ends are disabled.
 |---|---|
 | Color | color-background-default, color-background-hover, color-border-default, color-border-focus, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | control-height-md, control-height-sm, space-10, space-4, space-6 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, radius-lg, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, opacity-48, radius-lg, ring-width-md, shadow-control |

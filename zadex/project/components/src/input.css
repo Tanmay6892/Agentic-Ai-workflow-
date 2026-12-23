@@ -2,4 +2,6 @@
 .zdx-input::placeholder{color:var(--color-text-subtle)}
 .zdx-input:focus-visible{border-color:var(--color-border-focus);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
 .zdx-input[aria-invalid=true],.zdx-input[data-matches-spartan-invalid=true]{border-color:var(--color-border-danger-strong);box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-danger)}
-.zdx-input:disabled{opacity:.48;cursor:not-allowed}
+.zdx-input:disabled{opacity:var(--opacity-48);cursor:not-allowed}
+
+.zdx-input[type=file]::file-selector-button{border:0;background:transparent;color:var(--color-text-default);font:inherit;font-weight:var(--font-weight-medium);margin-inline-end:var(--space-8);padding:0;cursor:pointer}

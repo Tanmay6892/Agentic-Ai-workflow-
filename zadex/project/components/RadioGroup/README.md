@@ -40,4 +40,4 @@ Native radios underneath, so Tab enters the group and arrow keys move the choice
 |---|---|
 | Color | color-background-action-strong, color-background-default, color-border-strong, color-ring-focus, color-text-default |
 | Space and size | space-12, space-16, space-4, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-full, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, opacity-48, radius-full, ring-width-md, shadow-control |

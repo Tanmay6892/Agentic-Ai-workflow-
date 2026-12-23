@@ -5,5 +5,5 @@
 .zdx-radio-dot{width:var(--space-16);height:var(--space-16);border-radius:var(--radius-full);border:var(--border-width-sm) solid var(--color-border-strong);box-shadow:var(--shadow-control);box-sizing:border-box;background:var(--color-background-default)}
 .zdx-radio[data-checked=true] .zdx-radio-dot{border:var(--space-4) solid var(--color-background-action-strong)}
 .zdx-radio:has(input:focus-visible) .zdx-radio-dot{box-shadow:0 0 0 var(--ring-width-md) var(--color-ring-focus)}
-.zdx-radio[data-disabled=true]{opacity:.48;pointer-events:none}
+.zdx-radio[data-disabled=true]{opacity:var(--opacity-48);pointer-events:none}
 .zdx-radio-label{display:flex;cursor:pointer}

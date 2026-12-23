@@ -40,6 +40,13 @@ export class HlmAvatar {
   template: `<h3 brnAccordionHeader class="zdx-accordion-header"><button brnAccordionTrigger class="zdx-accordion-trigger"><span><ng-content /></span><ng-icon name="phosphorCaretDown" /></button></h3>`,
 })
 export class HlmAccordionTrigger {}
+@Component({
+  selector: 'hlm-accordion-content',
+  imports: [BrnAccordionContent],
+  host: { class: 'zdx-contents' },
+  template: `<brn-accordion-content><div class="zdx-accordion-body"><ng-content /></div></brn-accordion-content>`,
+})
+export class HlmAccordionContent {}
 
 @Directive({ selector: 'dl[hlmDescriptionList]', host: { class: 'zdx-dl', '[attr.data-layout]': 'layout()' } }) export class HlmDescriptionList { readonly layout = input<'horizontal' | 'stacked'>('horizontal'); }
 @Directive({ selector: '[hlmDescriptionItem]', host: { class: 'zdx-dl-item' } }) export class HlmDescriptionItem {}
@@ -61,5 +68,5 @@ export class HlmAccordionTrigger {}
 @Directive({ selector: '[hlmPageActions]', host: { class: 'zdx-page-actions' } }) export class HlmPageActions {}
 
 export const HlmDataImports = [HlmTable, HlmTableContainer, HlmCard, HlmCardHeader, HlmCardTitle, HlmCardDescription, HlmCardContent, HlmCardFooter, HlmBadge, HlmAvatar,
-  HlmAccordion, HlmAccordionItem, HlmAccordionTrigger, BrnAccordionContent, HlmDescriptionList, HlmDescriptionItem, HlmTimeline, HlmTimelineItem,
+  HlmAccordion, HlmAccordionItem, HlmAccordionTrigger, HlmAccordionContent, HlmDescriptionList, HlmDescriptionItem, HlmTimeline, HlmTimelineItem,
   HlmEmpty, HlmEmptyMedia, HlmEmptyTitle, HlmEmptyDescription, HlmFilterBar, HlmFilterChip, HlmPageHeader, HlmPageTitle, HlmPageDescription, HlmPageActions] as const;

@@ -39,4 +39,4 @@ A button with role checkbox. Space toggles it. The label must point to inputId.
 |---|---|
 | Color | color-background-action-strong, color-background-default, color-border-danger-strong, color-border-focus, color-border-strong, color-ring-danger, color-ring-focus, color-text-on-strong |
 | Space and size | icon-size-sm, space-16 |
-| Shape, type and depth | border-width-sm, radius-md, ring-width-md, shadow-control |
+| Shape, type and depth | border-width-sm, opacity-48, radius-md, ring-width-md, shadow-control |

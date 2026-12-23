@@ -40,4 +40,4 @@ Opens from a button, Escape or an outside click closes it, and focus returns.
 |---|---|
 | Color | color-background-raised, color-border-overlay, color-text-default, color-text-subtle |
 | Space and size | space-12, space-16 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, radius-lg, shadow-overlay |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, radius-lg, shadow-overlay, size-288 |

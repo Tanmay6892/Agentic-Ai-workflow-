@@ -46,4 +46,4 @@ Arrow keys move through suggestions, Enter accepts, Escape closes.
 |---|---|
 | Color | color-background-hover, color-background-raised, color-border-overlay, color-text-default |
 | Space and size | space-4, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, shadow-overlay |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, line-height-md, radius-lg, shadow-overlay, size-240 |

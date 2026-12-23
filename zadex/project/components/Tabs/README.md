@@ -42,4 +42,4 @@ Arrow keys move between tabs, Home and End jump, and each panel is linked to its
 |---|---|
 | Color | color-background-default, color-background-neutral-subtle, color-border-default, color-border-focus, color-ring-focus, color-text-default, color-text-subtle |
 | Space and size | control-height-sm, space-12, space-2, space-4, space-8 |
-| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, radius-lg, radius-md, ring-width-md, ring-width-sm, shadow-control |
+| Shape, type and depth | border-width-sm, font-sans, font-size-md, font-weight-medium, line-height-md, opacity-48, radius-lg, radius-md, ring-width-md, ring-width-sm, shadow-control |

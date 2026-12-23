@@ -2,11 +2,11 @@ import fs from 'fs';
 const t=JSON.parse(fs.readFileSync('project/tokens.json'));
 const css=[];
 for(const c of t.color.tokens){const v=typeof c.value==='string'?c.value:c.value.light;css.push(`--${c.name}:${v.startsWith('{')?`var(--${v.slice(1,-1)})`:v}`)}
-for(const k of ['spacing','radius','borderWidth','shadowWidth','iconSize','breakpoint','fontWeight','opacity','controlHeight','fontSize','lineHeight','shadow'])for(const x of t[k].tokens)css.push(`--${x.name}:${x.value}`);
+for(const k of ['spacing','radius','borderWidth','shadowWidth','iconSize','breakpoint','fontWeight','opacity','controlHeight','fontSize','lineHeight','shadow','motion','size'])for(const x of t[k].tokens)css.push(`--${x.name}:${x.value}`);
 css.push(`--font-sans:${t.type.families.sans}`,`--font-mono:${t.type.families.mono}`);
 const data={color:t.color.tokens.map(c=>({n:c.name,u:c.usage,v:typeof c.value==='string'?c.value:c.value.light})),all:Object.entries(t).flatMap(([k,f])=>(f?.tokens||[]).map(x=>({name:x.name,value:typeof x.value==='string'?x.value:x.value.light,usage:x.usage}))),
  icons:Object.fromEntries(fs.readdirSync('icons').map(f=>[f.slice(0,-4),fs.readFileSync('icons/'+f,'utf8').replace('#293239','currentColor')])),type:t.type.groups,
- ...Object.fromEntries(['spacing','radius','borderWidth','shadowWidth','iconSize','breakpoint','fontWeight','opacity','controlHeight','fontSize','lineHeight','shadow'].map(k=>[k,t[k].tokens]))};
+ ...Object.fromEntries(['spacing','radius','borderWidth','shadowWidth','iconSize','breakpoint','fontWeight','opacity','controlHeight','fontSize','lineHeight','shadow','motion','size'].map(k=>[k,t[k].tokens]))};
 const R=f=>fs.readFileSync('../zadex-ng/out/components/'+f,'utf8');
 const meta=JSON.parse(R('meta.json'));const comps=Object.fromEntries(meta.map(m=>[m.id,{...m,md:R(m.name+'/README.md')}]));
 const bundleCss=R('bundle.css'),bundleJs=R('bundle.js');
@@ -65,7 +65,7 @@ pre{margin:0;padding:16px 20px;font:12px/20px var(--font-mono);white-space:pre-w
 <div class="app"><nav aria-label="Design system"></nav><main></main></div><div id="toast" role="status"></div>
 <script>${bundleJs}</script>
 <script>const D=${JSON.stringify(data)};const C=${JSON.stringify(comps).replace(/</g,'\\u003c')};
-const NAV=[['Start',[['overview','Overview'],['ai','AI usage rules']]],['Color',[['semantic','Semantic colors'],['primitives','Primitive colors']]],['Foundations',[['typography','Typography'],['spacing','Spacing'],['radius','Radius'],['borders','Borders'],['elevation','Elevation'],['icons','Icons'],['breakpoints','Breakpoints'],['weights','Font weights'],['opacity','Opacity']]]];
+const NAV=[['Start',[['overview','Overview'],['ai','AI usage rules']]],['Color',[['semantic','Semantic colors'],['primitives','Primitive colors']]],['Foundations',[['typography','Typography'],['spacing','Spacing'],['radius','Radius'],['borders','Borders'],['elevation','Elevation'],['icons','Icons'],['breakpoints','Breakpoints'],['weights','Font weights'],['opacity','Opacity'],['motion','Motion'],['sizes','Sizes']]]];
 ['Forms','Feedback','Navigation','Data and content','Conversation'].forEach(g=>NAV.push([g,Object.entries(C).filter(([,c])=>c.group===g).map(([id,c])=>[id,c.label])]));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const snip=s=>'<section class="code"><header>CSS<button class="copy" data-copy="'+esc(s)+'">Copy</button></header><pre>'+esc(s)+'</pre></section>';
@@ -88,6 +88,8 @@ elevation:['Elevation','Ring widths and shadow colors. Offset and blur get set p
 icons:['Icons','Phosphor Icons, regular weight. Select an icon to copy its React name.',()=>'<div class="icons">'+Object.entries(D.icons).map(([n,s])=>{const r=n.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join('');return '<button data-copy="'+r+'" title="Copy '+r+'">'+s+'<span>'+n+'</span></button>'}).join('')+'</div><h3>Sizes</h3>'+rows(D.iconSize,x=>'<span class="sized" style="width:'+x.value+';height:'+x.value+'">'+D.icons.bell+'</span>')+snip('/* React: import { Bell } from "@phosphor-icons/react"; <Bell size={16} /> */\\n.icon { width: var(--icon-size-md); height: var(--icon-size-md); }')],
 breakpoints:['Breakpoints','Minimum viewport widths, shown to scale against 1200px.',()=>rows(D.breakpoint,x=>box('height:12px;background:var(--color-kale-600);width:'+(parseInt(x.value)/12)+'%'))+snip('/* CSS variables do not work inside media queries */\\n@media (min-width: 768px) { }')],
 weights:['Font weights','The full scale. Stick to 400 and 600 for most UI.',()=>rows(D.fontWeight,x=>'<div style="font-size:18px;line-height:24px;font-weight:'+x.value+'">Zadex</div>')+snip('.title { font-weight: var(--font-weight-semibold); }')],
+motion:['Motion','Durations and easing. Reduced-motion settings switch animation off.',()=>rows(D.motion,x=>box('height:12px;width:12px'))+snip('.control { transition: background var(--duration-fast); }')],
+sizes:['Sizes','Fixed widths and heights used by panels, lists and media.',()=>rows(D.size,x=>box('height:12px;width:'+x.value+';background:var(--color-blue-600)'))+snip('.panel { width: var(--size-280); }')],
 opacity:['Opacity','Twelve alpha steps.',()=>rows(D.opacity,x=>box('height:24px;background:var(--color-blue-700);opacity:'+x.value))+snip('.scrim { background: var(--color-grey-1200); opacity: var(--opacity-48); }')]};
 ${fs.readFileSync('preview/helpers.js','utf8')}
 const nav=document.querySelector('nav'),main=document.querySelector('main');
