@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+# The documented browser preview already includes its styles and scripts.
+exit 0
