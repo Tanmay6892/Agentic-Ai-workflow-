@@ -2,6 +2,7 @@ node_modules/
 dist/
 out/
 .angular/
+/zadex/preview/.vite/
 __pycache__/
 *.png
 *.log
