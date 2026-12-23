@@ -26,6 +26,6 @@ cd ../zadex && node preview/build.mjs
 - Code block has no syntax highlighting (stock Spartan has none either).
 - `hlm-chart` draws one series; compose `tanstack-chart` with `hlmChart` for more.
 - Date picker covers single dates; Spartan's range, multi-select and month-year variants are not built.
-- The `motion` and `size` tokens are not yet variables in the Figma file.
+- The animation (`duration-*`, `easing-*`) and `size-*` tokens are not yet variables in the Figma file.
 
 See `NOTICE.md` for third-party attribution.
