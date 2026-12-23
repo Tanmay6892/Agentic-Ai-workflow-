@@ -1,13 +1,16 @@
+import { HlmDialogImports } from '@zadex/helm/dialog';
+import { HlmPopoverImports } from '@zadex/helm/popover';
+import { HlmToastImports } from '@zadex/helm/toast';
 import { Component, computed, input, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorBell, phosphorCheck, phosphorCheckCircle, phosphorCopy, phosphorFolder, phosphorGear, phosphorHouse, phosphorInfo, phosphorPlus, phosphorSidebar, phosphorUsers, phosphorWarning, phosphorX, phosphorXCircle } from '@ng-icons/phosphor-icons/regular';
-import { toast } from '@spartan-ng/brain/sonner';
-import { HlmButtonImports } from './helm/button';
-import { HlmDropdownMenuImports } from './helm/dropdown-menu';
-import { HlmFormImports } from './helm/forms';
-import { HlmFeedbackImports } from './helm/feedback';
-import { HlmNavigationImports } from './helm/navigation';
-import { HlmDataImports } from './helm/data';
+import { toast } from '@zadex/helm/toast';
+import { HlmButtonImports } from '@zadex/helm/button';
+import { HlmDropdownMenuImports } from '@zadex/helm/dropdown-menu';
+import { HlmFormImports } from '@zadex/helm/forms';
+import { HlmFeedbackImports } from '@zadex/helm/feedback';
+import { HlmNavigationImports } from '@zadex/helm/navigation';
+import { HlmDataImports } from '@zadex/helm/data';
 
 const icons = provideIcons({ phosphorBell, phosphorCheck, phosphorCheckCircle, phosphorCopy, phosphorFolder, phosphorGear, phosphorHouse, phosphorInfo, phosphorPlus, phosphorSidebar, phosphorUsers, phosphorWarning, phosphorX, phosphorXCircle });
 @Component({
@@ -120,10 +123,10 @@ readonly items = [{ v: 'default' as const, i: 'phosphorBell', t: 'New comment', 
 
 @Component({
   selector: 'zdx-demo-toast',
-  imports: [HlmFeedbackImports, HlmButtonImports, NgIcon],
+  imports: [HlmToastImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row"><button hlmBtn variant="outline" (click)="show('default')">Default</button><button hlmBtn variant="outline" (click)="show('success')">Success</button><button hlmBtn variant="outline" (click)="show('error')">Error</button><button hlmBtn variant="outline" (click)="show('action')">With action</button></div><brn-sonner-toaster />`,
+  template: `<div class="d-row"><button hlmBtn variant="outline" (click)="show('default')">Default</button><button hlmBtn variant="outline" (click)="show('success')">Success</button><button hlmBtn variant="outline" (click)="show('error')">Error</button><button hlmBtn variant="outline" (click)="show('action')">With action</button></div><hlm-toaster />`,
 })
 export class ToastDemo {
 show(k: string) {
@@ -136,14 +139,14 @@ show(k: string) {
 
 @Component({
   selector: 'zdx-demo-dialog',
-  imports: [HlmFeedbackImports, HlmButtonImports, NgIcon],
+  imports: [HlmDialogImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row"><brn-dialog><brn-dialog-overlay class="zdx-overlay" />
- <button hlmBtn variant="outline" brnDialogTrigger>Delete project</button>
- <div *brnDialogContent="let ctx" class="zdx-dialog"><div><h2 brnDialogTitle>Delete Atlas?</h2><p brnDialogDescription>This removes the project and its 12 files. You cannot undo it.</p></div>
-  <div hlmDialogFooter><button hlmBtn variant="outline" brnDialogClose>Cancel</button><button hlmBtn variant="destructive" brnDialogClose>Delete project</button></div>
-  <button hlmBtn variant="ghost" size="icon-sm" class="zdx-dialog-close" brnDialogClose aria-label="Close"><ng-icon name="phosphorX" /></button></div></brn-dialog></div>`,
+  template: `<div class="d-row"><hlm-dialog>
+ <button hlmBtn variant="outline" hlmDialogTrigger>Delete project</button>
+ <div *hlmDialogPortal="let ctx" hlmDialogContent><div hlmDialogHeader><h2 hlmDialogTitle>Delete Atlas?</h2><p hlmDialogDescription>This removes the project and its 12 files. You cannot undo it.</p></div>
+  <div hlmDialogFooter><button hlmBtn variant="outline" hlmDialogClose>Cancel</button><button hlmBtn variant="destructive" hlmDialogClose>Delete project</button></div>
+  <button hlmBtn variant="ghost" size="icon-sm" class="zdx-dialog-close" hlmDialogClose aria-label="Close"><ng-icon name="phosphorX" /></button></div></hlm-dialog></div>`,
 })
 export class DialogDemo {
 
@@ -151,11 +154,11 @@ export class DialogDemo {
 
 @Component({
   selector: 'zdx-demo-popover',
-  imports: [HlmFeedbackImports, HlmFormImports, HlmButtonImports, NgIcon],
+  imports: [HlmPopoverImports, HlmFormImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row" style="min-height:220px;align-items:flex-start"><brn-popover sideOffset="4" align="start"><button hlmBtn variant="outline" brnPopoverTrigger>Display settings</button>
- <div *brnPopoverContent="let ctx" class="zdx-popover"><div><strong>Dimensions</strong><p>Set the width of the panel.</p></div><div hlmField><label hlmFieldLabel for="pw">Width</label><input hlmInput id="pw" value="320px" /></div></div></brn-popover></div>`,
+  template: `<div class="d-row" style="min-height:220px;align-items:flex-start"><hlm-popover sideOffset="4" align="start"><button hlmBtn variant="outline" hlmPopoverTrigger>Display settings</button>
+ <div *hlmPopoverPortal="let ctx" hlmPopoverContent><div><strong>Dimensions</strong><p>Set the width of the panel.</p></div><div hlmField><label hlmFieldLabel for="pw">Width</label><input hlmInput id="pw" value="320px" /></div></div></hlm-popover></div>`,
 })
 export class PopoverDemo {
 

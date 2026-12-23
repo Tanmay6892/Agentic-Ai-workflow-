@@ -3,22 +3,38 @@ A panel that slides in from an edge.
 ## Usage
 
 ```ts
-import { HlmOverlaysImports } from '@zadex/helm/overlays';
+import { HlmSheetImports } from '@zadex/helm/sheet';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<brn-sheet side="right">
-  <brn-sheet-overlay class="zdx-overlay" />
-  <button hlmBtn brnSheetTrigger>Edit</button>
-  <div *brnSheetContent="let ctx" class="zdx-sheet" data-side="right">...</div>
-</brn-sheet>
+<hlm-sheet side="right">
+  <button hlmBtn variant="outline" hlmSheetTrigger>Edit profile</button>
+  <div *hlmSheetPortal="let ctx" hlmSheetContent>
+    <div hlmSheetHeader>
+      <h2 hlmSheetTitle>Title</h2>
+      <p hlmSheetDescription>What happens next.</p>
+    </div>
+    <div hlmSheetFooter>
+      <button hlmBtn variant="outline" (click)="ctx.close()">Cancel</button>
+      <button hlmBtn (click)="ctx.close()">Confirm</button>
+    </div>
+  </div>
+</hlm-sheet>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `hlm-sheet` | side, id, state, role, hasBackdrop, positionStrategy, scrollStrategy, restoreFocus, closeOnOutsidePointerEvents, attachTo, attachPositions, autoFocus, disableClose, aria-describedby, aria-labelledby, aria-label, aria-modal | - |
+| `button[hlmSheetTrigger]` | side, id, type, brnDialogTriggerFor | - |
+| `[hlmSheetPortal]` | class, context | - |
+| `[hlmSheetContent]` | no inputs | - |
+| `[hlmSheetHeader]` | no inputs | - |
+| `[hlmSheetTitle]` | no inputs | - |
+| `[hlmSheetDescription]` | no inputs | - |
+| `[hlmSheetFooter]` | no inputs | - |
 
 ## Do
 

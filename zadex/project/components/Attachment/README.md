@@ -15,9 +15,12 @@ import { HlmConversationImports } from '@zadex/helm/conversation';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmAttachment]` | no inputs | - |
+| `[hlmAttachmentMedia]` | no inputs | - |
+| `[hlmAttachmentContent]` | no inputs | - |
+| `[hlmAttachmentTitle]` | no inputs | - |
 
 ## Do
 

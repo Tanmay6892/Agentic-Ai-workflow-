@@ -2,6 +2,7 @@
 import { Component, Directive, input, model } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorCheck, phosphorCaretDown, phosphorMinus } from '@ng-icons/phosphor-icons/regular';
+import { BrnField } from '@spartan-ng/brain/field';
 import { BrnInput } from '@spartan-ng/brain/input';
 import { BrnTextarea } from '@spartan-ng/brain/textarea';
 import { BrnCheckbox } from '@spartan-ng/brain/checkbox';
@@ -93,7 +94,7 @@ export class HlmSelectTrigger {
 export class HlmSelectItem {}
 
 /** Layout parts for labelled form controls. */
-@Directive({ selector: '[hlmField]', host: { class: 'zdx-field', '[attr.data-orientation]': 'orientation()', '[attr.data-invalid]': 'invalid() || null' } })
+@Directive({ selector: '[hlmField]', hostDirectives: [{ directive: BrnField, inputs: ['forceInvalid: invalid'] }], host: { class: 'zdx-field', '[attr.data-orientation]': 'orientation()', '[attr.data-invalid]': 'invalid() || null' } })
 export class HlmField { readonly orientation = input<'vertical' | 'horizontal'>('vertical'); readonly invalid = input(false); }
 @Directive({ selector: 'label[hlmFieldLabel]', host: { class: 'zdx-label' } }) export class HlmFieldLabel {}
 @Directive({ selector: '[hlmFieldDescription]', host: { class: 'zdx-description' } }) export class HlmFieldDescription {}

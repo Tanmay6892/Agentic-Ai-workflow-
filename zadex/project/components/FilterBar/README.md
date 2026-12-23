@@ -4,6 +4,8 @@ Search and filters that narrow a list or table.
 
 ```ts
 import { HlmDataImports } from '@zadex/helm/data';
+import { HlmFormImports } from '@zadex/helm/forms';
+import { HlmDropdownMenuImports } from '@zadex/helm/dropdown-menu';
 ```
 
 ```html

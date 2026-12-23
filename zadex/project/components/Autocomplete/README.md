@@ -3,23 +3,30 @@ A text field that suggests matches while keeping free text.
 ## Usage
 
 ```ts
-import { HlmInputsImports } from '@zadex/helm/inputs';
+import { HlmAutocompleteImports } from '@zadex/helm/autocomplete';
+import { HlmPopoverImports } from '@zadex/helm/popover';
 ```
 
 ```html
-<div brnAutocomplete brnPopover [search]="q()" (searchChange)="q.set($event)">
-  <div brnAutocompleteAnchor class="zdx-input-group"><input brnAutocompleteInput class="zdx-input-group-input" /></div>
-  <div *brnPopoverContent brnAutocompleteContent class="zdx-listbox">
-    <div brnAutocompleteList><div hlmAutocompleteItem value="Figma">Figma</div></div>
+<div hlmAutocomplete [search]="q()" (searchChange)="q.set($event)">
+  <div hlmAutocompleteAnchor><input hlmAutocompleteInput aria-label="Design tool" /></div>
+  <div *hlmPopoverPortal hlmAutocompleteContent>
+    <div hlmAutocompleteList><div hlmAutocompleteItem value="Figma">Figma</div></div>
   </div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmAutocomplete]` | disabled, isItemEqualToValue, itemToString, autoHighlight, value, search, align, sideOffset, offsetX, id, state, role, aria-modal, hasBackdrop, positionStrategy, scrollStrategy, closeOnOutsidePointerEvents, attachTo, attachPositions, disableClose, autoFocus, restoreFocus | - |
+| `[hlmAutocompleteAnchor]` | no inputs | - |
+| `input[hlmAutocompleteInput]` | id, autocomplete, aria-invalid, forceInvalid | - |
+| `[hlmPopoverPortal]` | class, context | - |
+| `[hlmAutocompleteContent]` | no inputs | - |
+| `[hlmAutocompleteList]` | id, aria-label, aria-labelledby | - |
+| `[hlmAutocompleteItem]` | id, value, disabled | - |
 
 ## Do
 

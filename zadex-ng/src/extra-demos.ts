@@ -1,41 +1,52 @@
+import { HlmAlertDialogImports } from '@zadex/helm/alert-dialog';
+import { HlmAutocompleteImports } from '@zadex/helm/autocomplete';
+import { HlmCollapsibleImports } from '@zadex/helm/collapsible';
+import { HlmComboboxImports } from '@zadex/helm/combobox';
+import { HlmCommandImports } from '@zadex/helm/command';
+import { HlmDrawerImports } from '@zadex/helm/drawer';
+import { HlmHoverCardImports } from '@zadex/helm/hover-card';
+import { HlmMessageScrollerImports } from '@zadex/helm/message-scroller';
+import { HlmNavigationMenuImports } from '@zadex/helm/navigation-menu';
+import { HlmQuestionnaireImports } from '@zadex/helm/questionnaire';
+import { HlmResizableImports } from '@zadex/helm/resizable';
+import { HlmSheetImports } from '@zadex/helm/sheet';
 import { Component, computed, input, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorArrowDown, phosphorBookmarkSimple, phosphorCaretDown, phosphorCaretUp, phosphorCaretUpDown, phosphorCheck, phosphorFile, phosphorMagnifyingGlass, phosphorMinus, phosphorPlus, phosphorShieldCheck, phosphorTextB, phosphorTextItalic, phosphorUserPlus, phosphorX } from '@ng-icons/phosphor-icons/regular';
-import { BrnComboboxPopoverTrigger } from '@spartan-ng/brain/combobox';
-import { HlmButtonImports } from './helm/button';
-import { HlmDropdownMenuImports } from './helm/dropdown-menu';
-import { HlmFormImports } from './helm/forms';
-import { HlmDataImports } from './helm/data';
-import { HlmInputsImports } from './helm/inputs';
-import { HlmOverlaysImports } from './helm/overlays';
-import { HlmMenusImports } from './helm/menus';
-import { HlmContentImports } from './helm/content';
-import { HlmConversationImports } from './helm/conversation';
+import { HlmButtonImports } from '@zadex/helm/button';
+import { HlmDropdownMenuImports } from '@zadex/helm/dropdown-menu';
+import { HlmFormImports } from '@zadex/helm/forms';
+import { HlmDataImports } from '@zadex/helm/data';
+import { HlmInputsImports } from '@zadex/helm/inputs';
+import { HlmOverlaysImports } from '@zadex/helm/overlays';
+import { HlmMenusImports } from '@zadex/helm/menus';
+import { HlmContentImports } from '@zadex/helm/content';
+import { HlmConversationImports } from '@zadex/helm/conversation';
 
 const icons = provideIcons({ phosphorArrowDown, phosphorBookmarkSimple, phosphorCaretDown, phosphorCaretUp, phosphorCaretUpDown, phosphorCheck, phosphorFile, phosphorMagnifyingGlass, phosphorMinus, phosphorPlus, phosphorShieldCheck, phosphorTextB, phosphorTextItalic, phosphorUserPlus, phosphorX });
 
 @Component({
   selector: 'zdx-demo-autocomplete',
-  imports: [HlmInputsImports, BrnComboboxPopoverTrigger, NgIcon],
+  imports: [HlmAutocompleteImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
   template: `<div class="d-col" style="min-height:260px"><label class="zdx-label" for="ac">Design tool</label>
- <div brnAutocomplete brnPopover align="start" sideOffset="4" [search]="q()" (searchChange)="q.set($event)">
-  <div brnAutocompleteAnchor class="zdx-input-group"><ng-icon name="phosphorMagnifyingGlass" /><input brnAutocompleteInput id="ac" class="zdx-input-group-input" placeholder="Type a tool" /></div>
-  <div *brnPopoverContent brnAutocompleteContent class="zdx-listbox"><div brnAutocompleteList>@for (f of matches(); track f) {<div hlmAutocompleteItem [value]="f">{{ f }}</div>}</div>
+ <div hlmAutocomplete [search]="q()" (searchChange)="q.set($event)">
+  <div hlmAutocompleteAnchor><ng-icon name="phosphorMagnifyingGlass" /><input hlmAutocompleteInput id="ac" placeholder="Type a tool" /></div>
+  <div *hlmPopoverPortal hlmAutocompleteContent><div hlmAutocompleteList>@for (f of matches(); track f) {<div hlmAutocompleteItem [value]="f">{{ f }}</div>}</div>
    @if (!matches().length) {<p class="d-note">No matches. Your text is kept.</p>}</div></div></div>`,
 })
 export class AutocompleteDemo { readonly fruits = ['Figma', 'Framer', 'Sketch', 'Penpot', 'Axure']; readonly q = signal(''); readonly matches = computed(() => this.fruits.filter((f) => f.toLowerCase().includes(this.q().toLowerCase()))); }
 
 @Component({
   selector: 'zdx-demo-combobox',
-  imports: [HlmInputsImports, BrnComboboxPopoverTrigger, NgIcon],
+  imports: [HlmComboboxImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
   template: `<div class="d-col" style="min-height:280px"><label class="zdx-label" for="cb">Design tool</label>
- <div brnCombobox brnPopover align="start" sideOffset="4" [value]="value()" (valueChange)="value.set($any($event))">
-  <div brnComboboxAnchor class="zdx-input-group"><input brnComboboxInput brnComboboxPopoverTrigger [closeOnTriggerClick]="false" id="cb" class="zdx-input-group-input" placeholder="Select a tool" /><button brnComboboxPopoverTrigger class="zdx-calendar-nav" aria-label="Show options"><ng-icon name="phosphorCaretDown" /></button></div>
-  <div *brnPopoverContent brnComboboxContent class="zdx-listbox"><p brnComboboxEmpty class="d-note zdx-empty-line">No tool found.</p><div brnComboboxList>@for (f of fruits; track f) {<div hlmComboboxItem [value]="f">{{ f }}<ng-icon class="zdx-option-check" name="phosphorCheck" /></div>}</div></div></div>
+ <div hlmCombobox [value]="value()" (valueChange)="value.set($any($event))">
+  <div hlmComboboxAnchor><input hlmComboboxInput [closeOnTriggerClick]="false" id="cb" placeholder="Select a tool" /><button hlmComboboxTrigger aria-label="Show options"><ng-icon name="phosphorCaretDown" /></button></div>
+  <div *hlmPopoverPortal hlmComboboxContent><p hlmComboboxEmpty>No tool found.</p><div hlmComboboxList>@for (f of fruits; track f) {<div hlmComboboxItem [value]="f">{{ f }}<ng-icon class="zdx-option-check" name="phosphorCheck" /></div>}</div></div></div>
  <p class="d-note">Selected: {{ value() ?? 'none' }}</p></div>`,
 })
 export class ComboboxDemo { readonly fruits = ['Figma', 'Framer', 'Sketch', 'Penpot', 'Axure']; readonly value = signal<string | null>(null); }
@@ -65,7 +76,7 @@ export class InputGroupDemo {  }
   imports: [HlmInputsImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><label hlmLabel for="otp">One-time code</label><hlm-input-otp [(value)]="code" /><p class="d-note">{{ code().length }} of 6 digits</p></div>`,
+  template: `<div class="d-col"><label hlmLabel for="otp">One-time code</label><hlm-input-otp inputId="otp" [(value)]="code" /><p class="d-note">{{ code().length }} of 6 digits</p></div>`,
 })
 export class InputOtpDemo { readonly code = signal(''); }
 
@@ -135,51 +146,51 @@ export class DatePickerDemo { readonly disabled = input(false); }
 
 @Component({
   selector: 'zdx-demo-questionnaire',
-  imports: [HlmConversationImports, HlmButtonImports, NgIcon],
+  imports: [HlmQuestionnaireImports, HlmButtonImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><form brnQuestionnaire class="zdx-questionnaire" (submit)="$event.preventDefault(); done.set(true)">
- <div brnQuestionnaireProgress class="d-note"></div>
- @for (q of qs; track q.name) {<fieldset brnQuestionnaireItem [name]="q.name" required class="zdx-question"><legend brnQuestionnaireTitle>{{ q.title }}</legend><div brnQuestionnaireChoices class="zdx-choices">@for (c of q.choices; track c) {<label brnQuestionnaireChoice class="zdx-choice" [value]="c"><input brnQuestionnaireChoiceInput /><span brnQuestionnaireChoiceLabel>{{ c }}</span></label>}</div><p brnQuestionnaireError class="zdx-error">Choose an answer to continue.</p></fieldset>}
- <div class="d-row"><button brnQuestionnairePrevious hlmBtn variant="outline" type="button">Back</button><button brnQuestionnaireNext hlmBtn type="button">Next</button><button brnQuestionnaireSubmit hlmBtn type="submit">Send answers</button></div></form>
+  template: `<div class="d-col"><form hlmQuestionnaire (submit)="$event.preventDefault(); done.set(true)">
+ <div hlmQuestionnaireProgress></div>
+ @for (q of qs; track q.name) {<fieldset hlmQuestionnaireItem [name]="q.name" required><legend hlmQuestionnaireTitle>{{ q.title }}</legend><div hlmQuestionnaireChoices>@for (c of q.choices; track c) {<label hlmQuestionnaireChoice [value]="c"><input hlmQuestionnaireChoiceInput /><span hlmQuestionnaireChoiceLabel>{{ c }}</span></label>}</div><p hlmQuestionnaireError>Choose an answer to continue.</p></fieldset>}
+ <div class="d-row"><button hlmQuestionnairePrevious hlmBtn variant="outline" type="button">Back</button><button hlmQuestionnaireNext hlmBtn type="button">Next</button><button hlmQuestionnaireSubmit hlmBtn type="submit">Send answers</button></div></form>
  @if (done()) {<p class="d-note" role="status">Answers received.</p>}</div>`,
 })
 export class QuestionnaireDemo { readonly done = signal(false); readonly qs = [{ name: 'role', title: 'What is your role?', choices: ['Designer', 'Developer', 'Product manager'] }, { name: 'goal', title: 'What do you want to do first?', choices: ['Build a prototype', 'Audit a product', 'Document a system'] }]; }
 
 @Component({
   selector: 'zdx-demo-alertdialog',
-  imports: [HlmOverlaysImports, HlmButtonImports, HlmFormImports, NgIcon],
+  imports: [HlmAlertDialogImports, HlmButtonImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<brn-alert-dialog><brn-alert-dialog-overlay class="zdx-overlay" /><button hlmBtn variant="outline" brnAlertDialogTrigger>Remove member</button>
- <div *brnAlertDialogContent="let ctx" class="zdx-dialog"><div><h2 brnAlertDialogTitle>Remove Dev Shah?</h2><p brnAlertDialogDescription>He loses access to all projects now.</p></div><div class="zdx-dialog-footer"><button hlmBtn variant="outline" (click)="ctx.close()">Cancel</button><button hlmBtn variant="destructive" (click)="ctx.close()">Remove member</button></div></div></brn-alert-dialog>`,
+  template: `<hlm-alert-dialog><button hlmBtn variant="outline" hlmAlertDialogTrigger>Remove member</button>
+ <div *hlmAlertDialogPortal="let ctx" hlmAlertDialogContent><div hlmAlertDialogHeader><h2 hlmAlertDialogTitle>Remove Dev Shah?</h2><p hlmAlertDialogDescription>He loses access to all projects now.</p></div><div hlmAlertDialogFooter><button hlmBtn variant="outline" (click)="ctx.close()">Cancel</button><button hlmBtn variant="destructive" (click)="ctx.close()">Remove member</button></div></div></hlm-alert-dialog>`,
 })
 export class AlertDialogDemo {  }
 
 @Component({
   selector: 'zdx-demo-sheet',
-  imports: [HlmOverlaysImports, HlmButtonImports, HlmFormImports, NgIcon],
+  imports: [HlmSheetImports, HlmButtonImports, HlmFormImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row"><brn-sheet side="right"><brn-sheet-overlay class="zdx-overlay" /><button hlmBtn variant="outline" brnSheetTrigger>Open right</button><div *brnSheetContent="let ctx" class="zdx-sheet" data-side="right"><div><h2 brnSheetTitle>Edit profile</h2><p brnSheetDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="sheet-right">Name</label><input hlmInput id="sheet-right" value="Asha Rao" /></div><div class="zdx-dialog-footer"><button hlmBtn brnSheetClose>Save changes</button></div></div></brn-sheet><brn-sheet side="left"><brn-sheet-overlay class="zdx-overlay" /><button hlmBtn variant="outline" brnSheetTrigger>Open left</button><div *brnSheetContent="let ctx" class="zdx-sheet" data-side="left"><div><h2 brnSheetTitle>Edit profile</h2><p brnSheetDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="sheet-left">Name</label><input hlmInput id="sheet-left" value="Asha Rao" /></div><div class="zdx-dialog-footer"><button hlmBtn brnSheetClose>Save changes</button></div></div></brn-sheet></div>`,
+  template: `<div class="d-row"><hlm-sheet side="right"><button hlmBtn variant="outline" hlmSheetTrigger>Open right</button><div *hlmSheetPortal="let ctx" hlmSheetContent><div hlmSheetHeader><h2 hlmSheetTitle>Edit profile</h2><p hlmSheetDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="sheet-right">Name</label><input hlmInput id="sheet-right" value="Asha Rao" /></div><div hlmSheetFooter><button hlmBtn hlmSheetClose>Save changes</button></div></div></hlm-sheet><hlm-sheet side="left"><button hlmBtn variant="outline" hlmSheetTrigger>Open left</button><div *hlmSheetPortal="let ctx" hlmSheetContent><div hlmSheetHeader><h2 hlmSheetTitle>Edit profile</h2><p hlmSheetDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="sheet-left">Name</label><input hlmInput id="sheet-left" value="Asha Rao" /></div><div hlmSheetFooter><button hlmBtn hlmSheetClose>Save changes</button></div></div></hlm-sheet></div>`,
 })
 export class SheetDemo {  }
 
 @Component({
   selector: 'zdx-demo-drawer',
-  imports: [HlmOverlaysImports, HlmButtonImports, HlmFormImports, NgIcon],
+  imports: [HlmDrawerImports, HlmButtonImports, HlmFormImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row"><brn-drawer direction="bottom"><brn-drawer-overlay class="zdx-overlay" /><button hlmBtn variant="outline" brnDrawerTrigger>Open bottom</button><div *brnDrawerContent="let ctx" class="zdx-drawer" data-side="bottom"><div brnDrawerHandle class="zdx-drawer-handle"></div><div><h2 brnDrawerTitle>Edit profile</h2><p brnDrawerDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="drawer-bottom">Name</label><input hlmInput id="drawer-bottom" value="Asha Rao" /></div><div class="zdx-dialog-footer"><button hlmBtn brnDrawerClose>Save changes</button></div></div></brn-drawer></div>`,
+  template: `<div class="d-row"><hlm-drawer direction="bottom"><button hlmBtn variant="outline" hlmDrawerTrigger>Open bottom</button><div *hlmDrawerPortal="let ctx" hlmDrawerContent><div hlmDrawerHandle></div><div hlmDrawerHeader><h2 hlmDrawerTitle>Edit profile</h2><p hlmDrawerDescription>Changes apply to your public profile.</p></div><div hlmField><label hlmFieldLabel for="drawer-bottom">Name</label><input hlmInput id="drawer-bottom" value="Asha Rao" /></div><div hlmDrawerFooter><button hlmBtn hlmDrawerClose>Save changes</button></div></div></hlm-drawer></div>`,
 })
 export class DrawerDemo {  }
 
 @Component({
   selector: 'zdx-demo-hovercard',
-  imports: [HlmOverlaysImports, HlmButtonImports, HlmFormImports, NgIcon],
+  imports: [HlmHoverCardImports, HlmButtonImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-row" style="min-height:180px;align-items:flex-start"><brn-hover-card><button hlmBtn variant="link" brnHoverCardTrigger>@asha</button><div *brnHoverCardContent class="zdx-popover"><strong>Asha Rao</strong><p>Product designer in Pune. Joined March 2024.</p></div></brn-hover-card></div>`,
+  template: `<div class="d-row" style="min-height:180px;align-items:flex-start"><hlm-hover-card><button hlmBtn variant="link" hlmHoverCardTrigger>@asha</button><div *hlmHoverCardPortal hlmHoverCardContent><strong>Asha Rao</strong><p>Product designer in Pune. Joined March 2024.</p></div></hlm-hover-card></div>`,
 })
 export class HoverCardDemo {  }
 
@@ -194,11 +205,11 @@ export class SpinnerDemo {  }
 
 @Component({
   selector: 'zdx-demo-command',
-  imports: [HlmMenusImports, HlmButtonImports, HlmDropdownMenuImports, NgIcon],
+  imports: [HlmCommandImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><div hlmCommand class="zdx-command"><div class="zdx-command-search"><ng-icon name="phosphorMagnifyingGlass" /><input brnCommandInput aria-label="Search commands" placeholder="Type a command" /></div>
- <div brnCommandList aria-label="Commands"><p *brnCommandEmpty class="d-note zdx-empty-line">No results.</p><div brnCommandGroup><div class="zdx-menu-heading">Actions</div>@for (c of cmds; track c.n) {<button hlmCommandItem [value]="c.n" (selected)="last.set(c.n)"><span>{{ c.n }}</span><span class="zdx-shortcut">{{ c.k }}</span></button>}</div></div></div><p class="d-note" role="status">Last run: {{ last() || 'none' }}</p></div>`,
+  template: `<div class="d-col"><div hlmCommand class="zdx-command"><div hlmCommandSearch><ng-icon name="phosphorMagnifyingGlass" /><input hlmCommandInput aria-label="Search commands" placeholder="Type a command" /></div>
+ <div hlmCommandList aria-label="Commands"><p *hlmCommandEmpty class="d-note zdx-empty-line">No results.</p><div hlmCommandGroup><div hlmCommandGroupLabel>Actions</div>@for (c of cmds; track c.n) {<button hlmCommandItem [value]="c.n" (selected)="last.set(c.n)"><span>{{ c.n }}</span><span hlmCommandShortcut>{{ c.k }}</span></button>}</div></div></div><p class="d-note" role="status">Last run: {{ last() || 'none' }}</p></div>`,
 })
 export class CommandDemo { readonly last = signal(''); readonly cmds = [{ n: 'New file', k: 'N' }, { n: 'Invite member', k: 'I' }, { n: 'Open settings', k: ',' }]; }
 
@@ -222,10 +233,10 @@ export class MenubarDemo { readonly last = signal(''); readonly menus = ['File',
 
 @Component({
   selector: 'zdx-demo-navigationmenu',
-  imports: [HlmMenusImports, HlmButtonImports, HlmDropdownMenuImports, NgIcon],
+  imports: [HlmNavigationMenuImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<nav brnNavigationMenu class="zdx-navmenu" aria-label="Site" style="min-height:220px"><ul brnNavigationMenuList class="zdx-navmenu-list">@for (s of sections; track s.t) {<li brnNavigationMenuItem [id]="s.t"><button brnNavigationMenuTrigger class="zdx-menubar-trigger">{{ s.t }}<ng-icon name="phosphorCaretDown" /></button><div *brnNavigationMenuContent class="zdx-popover">@for (l of s.links; track l) {<a brnNavigationMenuLink class="zdx-sidebar-item" href="#navigation-menu">{{ l }}</a>}</div></li>}<li brnNavigationMenuItem id="pricing"><a brnNavigationMenuLink class="zdx-menubar-trigger" href="#navigation-menu">Pricing</a></li></ul></nav>`,
+  template: `<nav hlmNavigationMenu aria-label="Site" style="min-height:220px"><ul hlmNavigationMenuList>@for (s of sections; track s.t) {<li hlmNavigationMenuItem [id]="s.t"><button hlmNavigationMenuTrigger>{{ s.t }}<ng-icon name="phosphorCaretDown" /></button><div *hlmNavigationMenuPortal hlmNavigationMenuContent>@for (l of s.links; track l) {<a hlmNavigationMenuLink href="#navigation-menu">{{ l }}</a>}</div></li>}<li hlmNavigationMenuItem id="pricing"><a hlmNavigationMenuLink topLevel href="#navigation-menu">Pricing</a></li></ul></nav>`,
 })
 export class NavigationMenuDemo { readonly sections = [{ t: 'Product', links: ['Overview', 'Integrations', 'Changelog'] }, { t: 'Resources', links: ['Guides', 'Help centre'] }]; }
 
@@ -267,10 +278,10 @@ export class CodeBlockDemo { readonly code = '<button hlmBtn>Save changes</butto
 
 @Component({
   selector: 'zdx-demo-collapsible',
-  imports: [HlmContentImports, HlmButtonImports, NgIcon],
+  imports: [HlmCollapsibleImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><div brnCollapsible class="zdx-collapsible"><div class="d-row" style="justify-content:space-between"><strong>3 linked files</strong><button brnCollapsibleTrigger hlmBtn variant="ghost" size="icon-sm" aria-label="Toggle files"><ng-icon name="phosphorCaretUpDown" /></button></div><div class="zdx-box">brief.pdf</div><div brnCollapsibleContent class="zdx-collapsible-body"><div class="zdx-box">flows.fig</div><div class="zdx-box">research.csv</div></div></div></div>`,
+  template: `<div class="d-col"><div hlmCollapsible><div class="d-row" style="justify-content:space-between"><strong>3 linked files</strong><button hlmCollapsibleTrigger hlmBtn variant="ghost" size="icon-sm" aria-label="Toggle files"><ng-icon name="phosphorCaretUpDown" /></button></div><div class="zdx-box">brief.pdf</div><div hlmCollapsibleContent><div class="zdx-box">flows.fig</div><div class="zdx-box">research.csv</div></div></div></div>`,
 })
 export class CollapsibleDemo {  }
 
@@ -318,10 +329,10 @@ export class KbdDemo {  }
 
 @Component({
   selector: 'zdx-demo-resizable',
-  imports: [HlmContentImports, HlmButtonImports, NgIcon],
+  imports: [HlmResizableImports],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col" style="max-width:560px"><div brnResizableGroup class="zdx-resizable"><div brnResizablePanel [defaultSize]="35" [minSize]="20"><div class="d-fill">Layers</div></div><div brnResizeHandle class="zdx-resize-handle" aria-label="Resize panels"></div><div brnResizablePanel [defaultSize]="65"><div class="d-fill">Canvas</div></div></div></div>`,
+  template: `<div class="d-col" style="max-width:560px"><div hlmResizableGroup><div hlmResizablePanel [defaultSize]="35" [minSize]="20"><div class="d-fill">Layers</div></div><div hlmResizableHandle aria-label="Resize panels"></div><div hlmResizablePanel [defaultSize]="65"><div class="d-fill">Canvas</div></div></div></div>`,
 })
 export class ResizableDemo {  }
 
@@ -382,20 +393,20 @@ export class MessageDemo {  }
 
 @Component({
   selector: 'zdx-demo-messagescroller',
-  imports: [HlmConversationImports, HlmButtonImports, HlmDataImports, NgIcon],
+  imports: [HlmConversationImports, HlmMessageScrollerImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col" style="max-width:520px"><div brnMessageScrollerProvider [autoScroll]="true" defaultScrollPosition="end"><div brnMessageScroller class="zdx-scroller"><div brnMessageScrollerViewport class="zdx-scroller-viewport" aria-label="Conversation"><div brnMessageScrollerContent class="zdx-scroller-content">@for (m of msgs(); track m.id) {<div brnMessageScrollerItem [messageId]="m.id"><div hlmMessage [align]="m.me ? 'end' : 'start'"><div hlmMessageContent><div hlmBubble [variant]="m.me ? 'default' : 'muted'">{{ m.t }}</div></div></div></div>}</div></div>
- <button brnMessageScrollerButton class="zdx-scroll-button" direction="end" aria-label="Jump to latest"><ng-icon name="phosphorArrowDown" /></button></div></div><button hlmBtn variant="outline" (click)="add()">Add message</button></div>`,
+  template: `<div class="d-col" style="max-width:520px"><div hlmMessageScrollerProvider [autoScroll]="true" defaultScrollPosition="end"><div hlmMessageScroller><div hlmMessageScrollerViewport aria-label="Conversation"><div hlmMessageScrollerContent>@for (m of msgs(); track m.id) {<div hlmMessageScrollerItem [messageId]="m.id"><div hlmMessage [align]="m.me ? 'end' : 'start'"><div hlmMessageContent><div hlmBubble [variant]="m.me ? 'default' : 'muted'">{{ m.t }}</div></div></div></div>}</div></div>
+ <button hlmMessageScrollerButton direction="end" aria-label="Jump to latest"><ng-icon name="phosphorArrowDown" /></button></div></div><button hlmBtn variant="outline" (click)="add()">Add message</button></div>`,
 })
 export class MessageScrollerDemo { readonly msgs = signal(Array.from({ length: 12 }, (_, i) => ({ id: 'm' + i, me: i % 2 === 1, t: 'Message ' + (i + 1) }))); add() { this.msgs.update((l) => [...l, { id: 'm' + l.length, me: l.length % 2 === 1, t: 'Message ' + (l.length + 1) }]); } }
 
 @Component({
   selector: 'zdx-demo-trace',
-  imports: [HlmConversationImports, HlmButtonImports, HlmDataImports, NgIcon],
+  imports: [HlmConversationImports, HlmCollapsibleImports, HlmButtonImports, NgIcon],
   providers: [icons],
   host: { style: 'display:block' },
-  template: `<div class="d-col"><div brnCollapsible [expanded]="true"><button brnCollapsibleTrigger hlmBtn variant="ghost" size="sm"><ng-icon name="phosphorCaretUpDown" />Worked for 12 seconds</button><div brnCollapsibleContent class="zdx-collapsible-body"><ol hlmTrace><li hlmTraceStep>Searched 24 interview notes</li><li hlmTraceStep>Grouped quotes by theme</li><li hlmTraceStep status="running" aria-current="step">Writing the summary</li><li hlmTraceStep status="pending">Check sources</li></ol></div></div></div>`,
+  template: `<div class="d-col"><div hlmCollapsible [expanded]="true"><button hlmCollapsibleTrigger hlmBtn variant="ghost" size="sm"><ng-icon name="phosphorCaretUpDown" />Worked for 12 seconds</button><div hlmCollapsibleContent><ol hlmTrace><li hlmTraceStep>Searched 24 interview notes</li><li hlmTraceStep>Grouped quotes by theme</li><li hlmTraceStep status="running" aria-current="step">Writing the summary</li><li hlmTraceStep status="pending">Check sources</li></ol></div></div></div>`,
 })
 export class TraceDemo {  }
 

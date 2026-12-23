@@ -14,9 +14,10 @@ import { HlmMenusImports } from '@zadex/helm/menus';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmMenubar]` | no inputs | - |
+| `button[hlmMenubarTrigger]` | no inputs | - |
 
 ## Do
 

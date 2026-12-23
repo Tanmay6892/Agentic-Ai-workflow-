@@ -3,22 +3,38 @@ A dialog that needs an explicit answer before anything else.
 ## Usage
 
 ```ts
-import { HlmOverlaysImports } from '@zadex/helm/overlays';
+import { HlmAlertDialogImports } from '@zadex/helm/alert-dialog';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<brn-alert-dialog>
-  <brn-alert-dialog-overlay class="zdx-overlay" />
-  <button hlmBtn brnAlertDialogTrigger>Remove</button>
-  <div *brnAlertDialogContent="let ctx" class="zdx-dialog">...</div>
-</brn-alert-dialog>
+<hlm-alert-dialog>
+  <button hlmBtn variant="outline" hlmAlertDialogTrigger>Remove member</button>
+  <div *hlmAlertDialogPortal="let ctx" hlmAlertDialogContent>
+    <div hlmAlertDialogHeader>
+      <h2 hlmAlertDialogTitle>Title</h2>
+      <p hlmAlertDialogDescription>What happens next.</p>
+    </div>
+    <div hlmAlertDialogFooter>
+      <button hlmBtn variant="outline" (click)="ctx.close()">Cancel</button>
+      <button hlmBtn (click)="ctx.close()">Confirm</button>
+    </div>
+  </div>
+</hlm-alert-dialog>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `hlm-alert-dialog` | id, state, role, hasBackdrop, positionStrategy, scrollStrategy, restoreFocus, closeOnOutsidePointerEvents, attachTo, attachPositions, autoFocus, disableClose, aria-describedby, aria-labelledby, aria-label, aria-modal | - |
+| `button[hlmAlertDialogTrigger]` | brnAlertDialogTriggerFor, id, type, brnDialogTriggerFor | - |
+| `[hlmAlertDialogPortal]` | class, context | - |
+| `[hlmAlertDialogContent]` | no inputs | - |
+| `[hlmAlertDialogHeader]` | no inputs | - |
+| `[hlmAlertDialogTitle]` | no inputs | - |
+| `[hlmAlertDialogDescription]` | no inputs | - |
+| `[hlmAlertDialogFooter]` | no inputs | - |
 
 ## Do
 

@@ -4,6 +4,7 @@ A dropdown menu lists actions or view options that open from a trigger. Behaviou
 
 ```ts
 import { HlmDropdownMenuImports } from '@zadex/helm/dropdown-menu';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html

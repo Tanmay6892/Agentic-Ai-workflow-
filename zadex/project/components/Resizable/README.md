@@ -3,22 +3,24 @@ Panels the user can resize.
 ## Usage
 
 ```ts
-import { HlmContentImports } from '@zadex/helm/content';
+import { HlmResizableImports } from '@zadex/helm/resizable';
 ```
 
 ```html
-<div brnResizableGroup class="zdx-resizable">
-  <div brnResizablePanel [defaultSize]="35">...</div>
-  <div brnResizeHandle class="zdx-resize-handle"></div>
-  <div brnResizablePanel [defaultSize]="65">...</div>
+<div hlmResizableGroup>
+  <div hlmResizablePanel [defaultSize]="35">...</div>
+  <div hlmResizableHandle aria-label="Resize panels"></div>
+  <div hlmResizablePanel [defaultSize]="65">...</div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmResizableGroup]` | id, direction, layout | - |
+| `[hlmResizablePanel]` | id, defaultSize, minSize, maxSize, collapsible | - |
+| `[hlmResizableHandle]` | withHandle, disabled | - |
 
 ## Do
 

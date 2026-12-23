@@ -12,9 +12,9 @@ import { HlmOverlaysImports } from '@zadex/helm/overlays';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmSpinner]` | no inputs | - |
 
 ## Do
 

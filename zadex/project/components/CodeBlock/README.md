@@ -12,9 +12,9 @@ import { HlmContentImports } from '@zadex/helm/content';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `hlm-code-block` | code, title | - |
 
 ## Do
 

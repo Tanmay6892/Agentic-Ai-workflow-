@@ -4,6 +4,7 @@ Groups related content and its actions.
 
 ```ts
 import { HlmDataImports } from '@zadex/helm/data';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html

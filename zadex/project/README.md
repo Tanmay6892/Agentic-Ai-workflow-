@@ -41,7 +41,7 @@ Phosphor Icons 2.1.1, regular weight (MIT licence). Default `icon-size-md`. In R
 
 ## Components
 
-70 Angular components covering every entry on spartan.ng/components: brain or Angular CDK for behaviour where a primitive exists, a Zadex helm layer and token-bound CSS for everything else. Each has its own guide. Source is in `components/src/`; use the `hlm` selectors rather than restyling native elements. `components/bundle.js` is a compiled demo build for previews.
+70 Angular components covering every entry on spartan.ng/components: brain or Angular CDK for behaviour where a primitive exists, a Zadex helm layer and token-bound CSS for everything else. Each has its own guide. Source is in `components/src/`; use the `hlm` selectors rather than restyling native elements. Each guide imports from `@zadex/helm/<file>`, so add the tsconfig path `"@zadex/helm/*": ["./components/src/*"]` (point it at wherever you copy the source). Calendar, Date picker and Slider work with `formControl` and `ngModel`. `components/bundle.js` is a compiled demo build for previews.
 
 - Forms: Button, Autocomplete, Combobox, Native select, Input group, Input OTP, Label, Slider, Toggle, Toggle group, Button group, Calendar, Date picker, Questionnaire, Input, Textarea, Select, Checkbox, Radio group, Switch, Field, Dropdown menu.
 - Feedback: Alert, Toast, Dialog, Popover, Tooltip, Progress, Skeleton, Alert dialog, Sheet, Drawer, Hover card, Spinner.

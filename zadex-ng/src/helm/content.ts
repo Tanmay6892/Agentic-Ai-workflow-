@@ -3,8 +3,8 @@ import { Component, DestroyRef, Directive, ElementRef, computed, inject, input, 
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorCaretLeft, phosphorCaretRight, phosphorCopy, phosphorCheck } from '@ng-icons/phosphor-icons/regular';
 import { EmblaCarouselDirective } from 'embla-carousel-angular';
-import { BrnCollapsible, BrnCollapsibleContent, BrnCollapsibleTrigger } from '@spartan-ng/brain/collapsible';
-import { BrnResizableGroup, BrnResizableHandle, BrnResizablePanel } from '@spartan-ng/brain/resizable';
+
+
 import { BrnSeparator } from '@spartan-ng/brain/separator';
 
 @Directive({ selector: '[hlmItem]', host: { class: 'zdx-item' } }) export class HlmItem {}
@@ -78,4 +78,4 @@ export class HlmCodeBlock {
   copy() { navigator.clipboard?.writeText(this.code()).then(() => { this.copied.set(true); setTimeout(() => this.copied.set(false), 1600); }, () => {}); }
 }
 
-export const HlmContentImports = [HlmItem, HlmItemMedia, HlmItemContent, HlmItemTitle, HlmItemDescription, HlmItemActions, HlmKbd, HlmSeparator, HlmScrollArea, HlmAspectRatio, HlmCarousel, HlmChart, HlmCodeBlock, BrnCollapsible, BrnCollapsibleContent, BrnCollapsibleTrigger, BrnResizableGroup, BrnResizableHandle, BrnResizablePanel] as const;
+export const HlmContentImports = [HlmItem, HlmItemMedia, HlmItemContent, HlmItemTitle, HlmItemDescription, HlmItemActions, HlmKbd, HlmSeparator, HlmScrollArea, HlmAspectRatio, HlmCarousel, HlmChart, HlmCodeBlock] as const;

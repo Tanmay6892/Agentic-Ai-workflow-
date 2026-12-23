@@ -3,6 +3,7 @@ A brief label that appears on hover or focus.
 ## Usage
 
 ```ts
+import { HlmButtonImports } from '@zadex/helm/button';
 import { HlmFeedbackImports } from '@zadex/helm/feedback';
 ```
 

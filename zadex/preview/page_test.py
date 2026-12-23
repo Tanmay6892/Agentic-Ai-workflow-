@@ -1,11 +1,11 @@
-import os
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pathlib
+REPO=pathlib.Path(__file__).resolve().parents[2]
 import json
 from playwright.sync_api import sync_playwright
-M=json.load(open(ROOT+'/zadex-ng/out/components/meta.json'))
+M=json.load(open(REPO/'zadex-ng/out/components/meta.json'))
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1200,'height':900});errs=[];g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:m.type=='error' and errs.append(m.text))
-    g.goto('file://'+ROOT+'/zadex/preview/index.html')
+    g.goto((REPO/'zadex/preview/index.html').as_uri())
     ids=g.eval_on_selector_all('.app>nav [data-page]','e=>e.map(x=>x.dataset.page)')
     bad=[]
     for i in ids:

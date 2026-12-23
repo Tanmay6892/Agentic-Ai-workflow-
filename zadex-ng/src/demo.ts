@@ -1,8 +1,8 @@
 import { Component, input, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { phosphorArrowRight, phosphorCopy, phosphorDotsThree, phosphorCaretDown, phosphorGear, phosphorPencilSimple, phosphorPlus, phosphorSignOut, phosphorTrash, phosphorUser, phosphorUserPlus } from '@ng-icons/phosphor-icons/regular';
-import { ButtonSize, ButtonVariant, HlmButtonImports } from './helm/button';
-import { HlmDropdownMenuImports, MenuAlign, MenuSide } from './helm/dropdown-menu';
+import { ButtonSize, ButtonVariant, HlmButtonImports } from '@zadex/helm/button';
+import { HlmDropdownMenuImports, MenuAlign, MenuSide } from '@zadex/helm/dropdown-menu';
 
 const icons = provideIcons({ phosphorArrowRight, phosphorCopy, phosphorDotsThree, phosphorCaretDown, phosphorGear, phosphorPencilSimple, phosphorPlus, phosphorSignOut, phosphorTrash, phosphorUser, phosphorUserPlus });
 

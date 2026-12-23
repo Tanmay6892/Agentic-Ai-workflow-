@@ -4,6 +4,7 @@ Joins closely related actions.
 
 ```ts
 import { HlmInputsImports } from '@zadex/helm/inputs';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
@@ -15,9 +16,10 @@ import { HlmInputsImports } from '@zadex/helm/inputs';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmButtonGroup]` | no inputs | - |
+| `button[hlmBtn], a[hlmBtn]` | variant, size, disabled | - |
 
 ## Do
 

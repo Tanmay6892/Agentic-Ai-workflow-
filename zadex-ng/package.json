@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "bash build_bundle.sh",
+    "test": "bash build_bundle.sh && npx ng build --configuration forms && python3 tests/run.py"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +31,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "esbuild": "^0.28.2",
-    "typescript": "~6.0"
+    "typescript": "~6.0",
+    "axe-core": "^4.14.1"
   }
 }

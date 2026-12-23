@@ -1,8 +1,5 @@
 set -e
 cd "$(dirname "$0")"
-mkdir -p out/components
-# Button and Dropdown menu docs are hand-written; seed them before generating the rest
-cp -r ../zadex/project/components/Button ../zadex/project/components/DropdownMenu out/components/
 npx ng build >/tmp/ng.log 2>&1 || { cat /tmp/ng.log; exit 1; }
 python3 gen_docs.py
 HDR=$(python3 -c "import json;print(json.dumps({'format':4,'namespace':'Zadex','components':[{'name':x['name']} for x in json.load(open('out/components/meta.json'))]},separators=(',',':')))")

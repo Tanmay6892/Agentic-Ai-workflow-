@@ -1,8 +1,8 @@
 // Zadex helm layer. Behaviour: @spartan-ng/brain or Angular CDK.
 import { Directive, input } from '@angular/core';
-import { BrnCollapsible, BrnCollapsibleContent, BrnCollapsibleTrigger } from '@spartan-ng/brain/collapsible';
-import { BrnMessageScrollerButton, BrnMessageScrollerContent, BrnMessageScrollerItem, BrnMessageScrollerProvider, BrnMessageScrollerRoot, BrnMessageScrollerViewport } from '@spartan-ng/brain/message-scroller';
-import { BrnQuestionnaire, BrnQuestionnaireChoice, BrnQuestionnaireChoiceInput, BrnQuestionnaireChoiceLabel, BrnQuestionnaireChoices, BrnQuestionnaireDescription, BrnQuestionnaireError, BrnQuestionnaireItem, BrnQuestionnaireNext, BrnQuestionnairePrevious, BrnQuestionnaireProgress, BrnQuestionnaireSubmit, BrnQuestionnaireTitle } from '@spartan-ng/brain/questionnaire';
+
+
+
 
 @Directive({ selector: '[hlmAttachment]', host: { class: 'zdx-attachment' } }) export class HlmAttachment {}
 @Directive({ selector: '[hlmAttachmentMedia]', host: { class: 'zdx-item-media' } }) export class HlmAttachmentMedia {}
@@ -23,4 +23,4 @@ export class HlmMessage { readonly align = input<'start' | 'end'>('start'); }
 @Directive({ selector: 'li[hlmTraceStep]', host: { class: 'zdx-trace-step', '[attr.data-status]': 'status()' } })
 export class HlmTraceStep { readonly status = input<'done' | 'running' | 'pending' | 'error'>('done'); }
 
-export const HlmConversationImports = [HlmAttachment, HlmAttachmentMedia, HlmAttachmentContent, HlmAttachmentTitle, HlmAttachmentDescription, HlmBubbleReactions, HlmMarker, HlmMessageContent, HlmMessageHeader, HlmMessageFooter, HlmTrace, HlmBubble, HlmMessage, HlmTraceStep, BrnCollapsible, BrnCollapsibleContent, BrnCollapsibleTrigger, BrnMessageScrollerButton, BrnMessageScrollerContent, BrnMessageScrollerItem, BrnMessageScrollerProvider, BrnMessageScrollerRoot, BrnMessageScrollerViewport, BrnQuestionnaire, BrnQuestionnaireChoice, BrnQuestionnaireChoiceInput, BrnQuestionnaireChoiceLabel, BrnQuestionnaireChoices, BrnQuestionnaireDescription, BrnQuestionnaireError, BrnQuestionnaireItem, BrnQuestionnaireNext, BrnQuestionnairePrevious, BrnQuestionnaireProgress, BrnQuestionnaireSubmit, BrnQuestionnaireTitle] as const;
+export const HlmConversationImports = [HlmAttachment, HlmAttachmentMedia, HlmAttachmentContent, HlmAttachmentTitle, HlmAttachmentDescription, HlmBubbleReactions, HlmMarker, HlmMessageContent, HlmMessageHeader, HlmMessageFooter, HlmTrace, HlmBubble, HlmMessage, HlmTraceStep] as const;

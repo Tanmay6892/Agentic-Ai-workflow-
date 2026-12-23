@@ -14,9 +14,10 @@ import { HlmInputsImports } from '@zadex/helm/inputs';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmToggleGroup]` | type, value, nullable, disabled | - |
+| `button[hlmToggleGroupItem]` | value, disabled, aria-label | - |
 
 ## Do
 

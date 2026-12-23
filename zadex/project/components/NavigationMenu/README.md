@@ -3,25 +3,32 @@ Top site navigation with panels.
 ## Usage
 
 ```ts
-import { HlmMenusImports } from '@zadex/helm/menus';
+import { HlmNavigationMenuImports } from '@zadex/helm/navigation-menu';
 ```
 
 ```html
-<nav brnNavigationMenu>
-  <ul brnNavigationMenuList>
-    <li brnNavigationMenuItem id="product">
-      <button brnNavigationMenuTrigger>Product</button>
-      <div *brnNavigationMenuContent>...</div>
+<nav hlmNavigationMenu aria-label="Site">
+  <ul hlmNavigationMenuList>
+    <li hlmNavigationMenuItem id="product">
+      <button hlmNavigationMenuTrigger>Product</button>
+      <div *hlmNavigationMenuPortal hlmNavigationMenuContent><a hlmNavigationMenuLink href="/overview">Overview</a></div>
     </li>
+    <li hlmNavigationMenuItem id="pricing"><a hlmNavigationMenuLink topLevel href="/pricing">Pricing</a></li>
   </ul>
 </nav>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `nav[hlmNavigationMenu]` | value, delayDuration, skipDelayDuration, openOn, orientation | - |
+| `ul[hlmNavigationMenuList]` | no inputs | - |
+| `li[hlmNavigationMenuItem]` | id | - |
+| `button[hlmNavigationMenuTrigger]` | align | - |
+| `[hlmNavigationMenuPortal]` | no inputs | - |
+| `[hlmNavigationMenuContent]` | no inputs | - |
+| `a[hlmNavigationMenuLink]` | topLevel, active | - |
 
 ## Do
 

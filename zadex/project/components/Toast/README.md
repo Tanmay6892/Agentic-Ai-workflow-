@@ -3,15 +3,17 @@ A short, passing confirmation that does not block work.
 ## Usage
 
 ```ts
-import { HlmFeedbackImports } from '@zadex/helm/feedback';
+import { HlmToastImports } from '@zadex/helm/toast';
+import { HlmButtonImports } from '@zadex/helm/button';
+import { toast } from '@zadex/helm/toast';
 ```
 
 ```html
-<brn-sonner-toaster />
+<!-- once, near the app root -->
+<hlm-toaster />
 
-// in code
-import { toast } from '@spartan-ng/brain/sonner';
-toast.success('Project saved');
+<!-- in the component: import { toast } from '@zadex/helm/toast' -->
+<button hlmBtn (click)="save()">Save</button>
 ```
 
 ## API

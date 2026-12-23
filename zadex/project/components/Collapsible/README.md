@@ -3,21 +3,24 @@ Shows or hides one extra block.
 ## Usage
 
 ```ts
-import { HlmContentImports } from '@zadex/helm/content';
+import { HlmCollapsibleImports } from '@zadex/helm/collapsible';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<div brnCollapsible>
-  <button brnCollapsibleTrigger>Toggle</button>
-  <div brnCollapsibleContent class="zdx-collapsible-body">...</div>
+<div hlmCollapsible>
+  <button hlmBtn variant="ghost" hlmCollapsibleTrigger>Toggle files</button>
+  <div hlmCollapsibleContent>...</div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmCollapsible]` | expanded, disabled | - |
+| `button[hlmCollapsibleTrigger]` | type | - |
+| `[hlmCollapsibleContent]` | id | - |
 
 ## Do
 

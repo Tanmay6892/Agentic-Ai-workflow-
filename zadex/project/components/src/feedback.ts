@@ -1,10 +1,10 @@
 // Zadex helm layer for feedback components. Behaviour: @spartan-ng/brain.
 import { Component, Directive, input } from '@angular/core';
-import { BrnDialog, BrnDialogClose, BrnDialogContent, BrnDialogDescription, BrnDialogOverlay, BrnDialogTitle, BrnDialogTrigger } from '@spartan-ng/brain/dialog';
-import { BrnPopover, BrnPopoverContent, BrnPopoverTrigger } from '@spartan-ng/brain/popover';
+
+
 import { BrnTooltip, provideBrnTooltipDefaultOptions } from '@spartan-ng/brain/tooltip';
 import { BrnProgress, BrnProgressIndicator } from '@spartan-ng/brain/progress';
-import { BrnSonnerToaster } from '@spartan-ng/brain/sonner';
+
 
 @Directive({ selector: '[hlmAlert]', host: { class: 'zdx-alert', '[attr.data-variant]': 'variant()', '[attr.role]': 'variant() === "danger" || variant() === "warning" ? "alert" : "status"' } })
 export class HlmAlert { readonly variant = input<'default' | 'info' | 'success' | 'warning' | 'danger'>('default'); }
@@ -27,8 +27,5 @@ export class HlmTooltip {}
 export class HlmProgress { readonly value = input<number | null>(0); readonly label = input('Progress'); }
 
 @Directive({ selector: '[hlmSkeleton]', host: { class: 'zdx-skeleton', 'aria-hidden': 'true' } }) export class HlmSkeleton {}
-@Directive({ selector: '[hlmDialogFooter]', host: { class: 'zdx-dialog-footer' } }) export class HlmDialogFooter {}
 
-export const HlmFeedbackImports = [HlmAlert, HlmAlertTitle, HlmAlertDescription, HlmTooltip, HlmProgress, HlmSkeleton, HlmDialogFooter,
-  BrnDialog, BrnDialogTrigger, BrnDialogContent, BrnDialogOverlay, BrnDialogTitle, BrnDialogDescription, BrnDialogClose,
-  BrnPopover, BrnPopoverTrigger, BrnPopoverContent, BrnSonnerToaster] as const;
+export const HlmFeedbackImports = [HlmAlert, HlmAlertTitle, HlmAlertDescription, HlmTooltip, HlmProgress, HlmSkeleton] as const;

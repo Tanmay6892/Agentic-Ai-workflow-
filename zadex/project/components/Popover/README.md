@@ -3,14 +3,15 @@ A small panel anchored to a button, for extra controls or detail.
 ## Usage
 
 ```ts
-import { HlmFeedbackImports } from '@zadex/helm/feedback';
+import { HlmPopoverImports } from '@zadex/helm/popover';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<brn-popover sideOffset="4">
-  <button hlmBtn brnPopoverTrigger>Display settings</button>
-  <div *brnPopoverContent="let ctx" class="zdx-popover">...</div>
-</brn-popover>
+<hlm-popover sideOffset="4" align="start">
+  <button hlmBtn variant="outline" hlmPopoverTrigger>Display settings</button>
+  <div *hlmPopoverPortal hlmPopoverContent>...</div>
+</hlm-popover>
 ```
 
 ## API

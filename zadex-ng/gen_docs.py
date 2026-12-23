@@ -1,3 +1,4 @@
+import shutil
 # One source for READMEs, previews, types, bundle header and preview-page metadata.
 import json,re,os,shutil
 C=[]
@@ -167,7 +168,29 @@ n('Trace','Trace',V,['trace','collapsible','button'],'conversation',260,'The ste
 order=['Button','Input','Textarea','Select','Checkbox','RadioGroup','Switch','Field','DropdownMenu']
 C.sort(key=lambda x:(['Forms',B,N,T,V].index(x['group']),order.index(x['name']) if x['name'] in order else 0))
 out='out/components/'
-imports={'inputs':'HlmInputsImports','overlays':'HlmOverlaysImports','menus':'HlmMenusImports','content':'HlmContentImports','conversation':'HlmConversationImports','forms':'HlmFormImports','feedback':'HlmFeedbackImports','navigation':'HlmNavigationImports','data':'HlmDataImports'}
+import sys; sys.path.insert(0,'.')
+from snippets import SNIPPETS
+# Import lines and API rows are read from the helm sources, so guides cannot drift from the code.
+PARTS={}
+for f in sorted(__import__('glob').glob('src/helm/*.ts')):
+    src=open(f).read(); module=os.path.basename(f)[:-3]
+    export=re.search(r'export const (Hlm\w+Imports)',src).group(1)
+    for block in re.split(r'(?=^@(?:Component|Directive)\()',src,flags=re.M):
+        sel_=re.search(r"selector: '([^']+)'",block)
+        if not sel_: continue
+        token=re.findall(r'(hlm-[\w-]+|hlm[A-Z]\w*)',sel_.group(1))[0]
+        hd=re.search(r'hostDirectives: \[(.*?)\],?\s*(?:host:|imports:|template:|\}\)\s*(?:export|$))',block,re.S)
+        ins=re.findall(r"readonly (\w+) = (?:input|model)\b",block)
+        if hd:
+            for group in re.findall(r"inputs: \[(.*?)\]",hd.group(1),re.S): ins+=[x.split(':')[-1].strip() for x in re.findall(r"'([^']+)'",group)]
+        PARTS[token]=(module,export,sel_.group(1),list(dict.fromkeys(ins)))
+def usage_modules(html):
+    tokens=re.findall(r'<(hlm-[\w-]+)',html)+re.findall(r'[\s*\[](hlm[A-Z]\w*)',html)
+    return list(dict.fromkeys((PARTS[t][0],PARTS[t][1]) for t in tokens if t in PARTS)),list(dict.fromkeys(t for t in tokens if t in PARTS))
+def import_lines(mods,html):
+    lines=[f"import {{ {e} }} from '@zadex/helm/{m}';" for m,e in mods]
+    if '<hlm-toaster' in html: lines.append("import { toast } from '@zadex/helm/toast';")
+    return '\n'.join(lines)
 def tokens_row(css):
     used=sorted({t for f in css[:1] for t in re.findall(r'var\(--([\w-]+)\)',open(f'src/styles/{f}.css').read())})
     g={'Color':[t for t in used if t.startswith('color-')],'Space and size':[t for t in used if t.startswith(('space-','control-','icon-'))],'Shape, type and depth':[t for t in used if not t.startswith(('color-','space-','control-','icon-'))]}
@@ -176,14 +199,26 @@ kebab=lambda n:re.sub(r'(?<!^)([A-Z])',r'-\1',n).lower()
 for x in C:
     d=out+x['name'];os.makedirs(d,exist_ok=True)
     if x['name'] in ('Button','DropdownMenu'):
+        # Hand-written guides: seed them from the design system on a fresh checkout.
+        for f in ('README.md','preview.html'):
+            if not os.path.exists(d+'/'+f): shutil.copy('../zadex/project/components/'+x['name']+'/'+f,d+'/'+f)
+        if x['name']=='DropdownMenu':
+            r=open(d+'/README.md').read()
+            if "helm/button'" not in r:
+                open(d+'/README.md','w').write(r.replace("@zadex/helm/dropdown-menu';","@zadex/helm/dropdown-menu';\nimport { HlmButtonImports } from '@zadex/helm/button';",1))
         s=open(d+'/preview.html').read().replace('group="Actions"','group="Forms"');open(d+'/preview.html','w').write(s);continue
-    lang=x['html']
+    lang=SNIPPETS.get(x['name'],x['html'])
+    mods,tokens=usage_modules(lang)
+    api=x['api']
+    if api and api[0][0]=='see Usage':
+        api=[(f"`{PARTS[t][2]}`",', '.join(PARTS[t][3]) or 'no inputs','-') for t in tokens if PARTS[t][0] not in ('button',)or x['name'].startswith('Button')]
+    head='| Part | Inputs | Default |' if x['api'] and x['api'][0][0]=='see Usage' else '| Input | Values | Default |'
     md=f"""{x['intro']}
 
 ## Usage
 
 ```ts
-import {{ {imports[x['file']]} }} from '@zadex/helm/{x['file']}';
+{import_lines(mods,lang)}
 ```
 
 ```html
@@ -192,9 +227,9 @@ import {{ {imports[x['file']]} }} from '@zadex/helm/{x['file']}';
 
 ## API
 
-| Input | Values | Default |
+{head}
 |---|---|---|
-"""+'\n'.join(f'| {a} | {b} | {d_} |' for a,b,d_ in x['api'])+'\n\n## Do\n\n'+'\n'.join('- '+s for s in x['do'])+"\n\n## Don't\n\n"+'\n'.join('- '+s for s in x['dont'])+f"\n\n## Accessibility\n\n{x['a11y']}\n\n## Tokens\n\n{tokens_row(x['css'])}\n"
+"""+'\n'.join(f'| {a} | {b} | {d_} |' for a,b,d_ in api)+'\n\n## Do\n\n'+'\n'.join('- '+s for s in x['do'])+"\n\n## Don't\n\n"+'\n'.join('- '+s for s in x['dont'])+f"\n\n## Accessibility\n\n{x['a11y']}\n\n## Tokens\n\n{tokens_row(x['css'])}\n"
     open(d+'/README.md','w').write(md)
     open(d+'/preview.html','w').write(f'<!-- @dsCard group="{x["group"]}" height={x["height"]} -->\n<div id="v" style="padding:16px;min-height:{x["height"]-40}px;background:var(--color-background-default);box-sizing:border-box"></div>\n<script>window.Zadex.mount(document.getElementById("v"), "{x["name"]}");</script>\n')
 # types

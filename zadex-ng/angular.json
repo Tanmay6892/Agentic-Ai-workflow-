@@ -1,1 +1,39 @@
-{"version":1,"cli":{"analytics":false},"projects":{"z":{"projectType":"application","root":"","sourceRoot":"src","architect":{"build":{"builder":"@angular/build:application","options":{"browser":"src/main.ts","index":"src/index.html","outputPath":"dist","tsConfig":"tsconfig.json","outputHashing":"none","optimization":{"scripts":true,"styles":false,"fonts":false},"extractLicenses":false}}}}}}}
+{
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "z": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "outputPath": "dist",
+            "tsConfig": "tsconfig.json",
+            "outputHashing": "none",
+            "optimization": {
+              "scripts": true,
+              "styles": false,
+              "fonts": false
+            },
+            "extractLicenses": false
+          },
+          "configurations": {
+            "forms": {
+              "browser": "tests/forms/main.ts",
+              "tsConfig": "tests/forms/tsconfig.json",
+              "outputPath": "dist-test",
+              "optimization": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

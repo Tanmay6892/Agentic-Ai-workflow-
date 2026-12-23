@@ -3,25 +3,29 @@ A chat viewport that follows new messages without stealing the reader's place.
 ## Usage
 
 ```ts
-import { HlmConversationImports } from '@zadex/helm/conversation';
+import { HlmMessageScrollerImports } from '@zadex/helm/message-scroller';
 ```
 
 ```html
-<div brnMessageScrollerProvider [autoScroll]="true">
-  <div brnMessageScroller class="zdx-scroller">
-    <div brnMessageScrollerViewport class="zdx-scroller-viewport">
-      <div brnMessageScrollerContent class="zdx-scroller-content">...</div>
+<div hlmMessageScrollerProvider [autoScroll]="true">
+  <div hlmMessageScroller>
+    <div hlmMessageScrollerViewport aria-label="Conversation">
+      <div hlmMessageScrollerContent>...</div>
     </div>
-    <button brnMessageScrollerButton direction="end">Latest</button>
+    <button hlmMessageScrollerButton direction="end" aria-label="Jump to latest">Latest</button>
   </div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmMessageScrollerProvider]` | autoScroll, defaultScrollPosition, scrollEdgeThreshold, scrollPreviousItemPeek, scrollMargin | - |
+| `[hlmMessageScroller]` | no inputs | - |
+| `[hlmMessageScrollerViewport]` | preserveScrollOnPrepend, aria-label, tabindex | - |
+| `[hlmMessageScrollerContent]` | aria-relevant, spacerClassName | - |
+| `button[hlmMessageScrollerButton]` | direction, behavior, aria-label | - |
 
 ## Do
 

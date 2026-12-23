@@ -1,10 +1,10 @@
-import os
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pathlib
+REPO=pathlib.Path(__file__).resolve().parents[2]
 import json,re
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':1200,'height':900});errs=[];g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:m.type=='error' and errs.append(m.text))
-    g.goto('file://'+ROOT+'/zadex/preview/index.html')
+    g.goto((REPO/'zadex/preview/index.html').as_uri())
     g.click('nav [data-page=button]');g.wait_for_timeout(600)
     print('buttons',g.locator('#live .zdx-btn').count(),g.locator('[data-view] .zdx-btn').count())
     g.select_option('[data-prop=variant]','destructive');g.check('[data-prop=loading]');g.wait_for_timeout(200)
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     g.get_by_role('button',name='Row actions').click();g.get_by_role('menuitem',name='Delete').click();g.wait_for_timeout(150);print(g.locator('#live [role=status]').inner_text(),g.locator('.zdx-menu').count())
     g.click('nav [data-page=overview]');g.wait_for_timeout(200)
     # design-system previews
-    base=ROOT+'/zadex-ng/out/components/'
+    base=str(REPO/'zadex-ng/out/components')+'/'
     tok=json.load(open('project/tokens.json'))
     vars=[]
     for k,v in tok.items():

@@ -1,8 +1,8 @@
-import os
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pathlib
+REPO=pathlib.Path(__file__).resolve().parents[2]
 import json,re,sys
 from playwright.sync_api import sync_playwright
-base=ROOT+'/zadex-ng/out/components/'
+base=str(REPO/'zadex-ng/out/components')+'/'
 tok=json.load(open('project/tokens.json'));V={'light':[],'dark':[]}
 def val(v): return f"var(--{v[1:-1]})" if v.startswith('{') else v
 for m in V:

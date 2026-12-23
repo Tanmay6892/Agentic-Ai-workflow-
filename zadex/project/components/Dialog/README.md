@@ -3,19 +3,24 @@ A modal window for a focused task or a decision that must be made now.
 ## Usage
 
 ```ts
-import { HlmFeedbackImports } from '@zadex/helm/feedback';
+import { HlmDialogImports } from '@zadex/helm/dialog';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<brn-dialog>
-  <brn-dialog-overlay class="zdx-overlay" />
-  <button hlmBtn brnDialogTrigger>Delete project</button>
-  <div *brnDialogContent="let ctx" class="zdx-dialog">
-    <h2 brnDialogTitle>Delete Atlas?</h2>
-    <p brnDialogDescription>You cannot undo this.</p>
-    <div hlmDialogFooter><button hlmBtn variant="outline" brnDialogClose>Cancel</button></div>
+<hlm-dialog>
+  <button hlmBtn variant="outline" hlmDialogTrigger>Edit project</button>
+  <div *hlmDialogPortal="let ctx" hlmDialogContent>
+    <div hlmDialogHeader>
+      <h2 hlmDialogTitle>Title</h2>
+      <p hlmDialogDescription>What happens next.</p>
+    </div>
+    <div hlmDialogFooter>
+      <button hlmBtn variant="outline" (click)="ctx.close()">Cancel</button>
+      <button hlmBtn (click)="ctx.close()">Confirm</button>
+    </div>
   </div>
-</brn-dialog>
+</hlm-dialog>
 ```
 
 ## API

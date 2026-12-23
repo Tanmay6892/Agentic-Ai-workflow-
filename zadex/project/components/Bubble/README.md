@@ -12,9 +12,9 @@ import { HlmConversationImports } from '@zadex/helm/conversation';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmBubble]` | variant | - |
 
 ## Do
 

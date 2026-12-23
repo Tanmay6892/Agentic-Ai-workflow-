@@ -3,23 +3,32 @@ A searchable list where the value must be one of the options.
 ## Usage
 
 ```ts
-import { HlmInputsImports } from '@zadex/helm/inputs';
+import { HlmComboboxImports } from '@zadex/helm/combobox';
+import { HlmPopoverImports } from '@zadex/helm/popover';
 ```
 
 ```html
-<div brnCombobox brnPopover [value]="value()" (valueChange)="value.set($event)">
-  <div brnComboboxAnchor class="zdx-input-group"><input brnComboboxInput brnComboboxPopoverTrigger class="zdx-input-group-input" /></div>
-  <div *brnPopoverContent brnComboboxContent class="zdx-listbox">
-    <div brnComboboxList><div hlmComboboxItem value="Figma">Figma</div></div>
+<div hlmCombobox [value]="value()" (valueChange)="value.set($event)">
+  <div hlmComboboxAnchor><input hlmComboboxInput aria-label="Design tool" /></div>
+  <div *hlmPopoverPortal hlmComboboxContent>
+    <p hlmComboboxEmpty>No tool found.</p>
+    <div hlmComboboxList><div hlmComboboxItem value="Figma">Figma</div></div>
   </div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmCombobox]` | disabled, filterOptions, isItemEqualToValue, itemToString, filter, autoHighlight, closeOnSelect, value, isSingleValuePresent, search, align, sideOffset, offsetX, id, state, role, aria-modal, hasBackdrop, positionStrategy, scrollStrategy, closeOnOutsidePointerEvents, attachTo, attachPositions, disableClose, autoFocus, restoreFocus | - |
+| `[hlmComboboxAnchor]` | no inputs | - |
+| `input[hlmComboboxInput]` | id, aria-invalid, forceInvalid, closeOnTriggerClick | - |
+| `[hlmPopoverPortal]` | class, context | - |
+| `[hlmComboboxContent]` | id | - |
+| `[hlmComboboxEmpty]` | no inputs | - |
+| `[hlmComboboxList]` | id, aria-label | - |
+| `[hlmComboboxItem]` | id, value, disabled | - |
 
 ## Do
 

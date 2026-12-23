@@ -3,6 +3,7 @@ A menu opened by right-click on an area.
 ## Usage
 
 ```ts
+import { HlmDropdownMenuImports } from '@zadex/helm/dropdown-menu';
 import { HlmMenusImports } from '@zadex/helm/menus';
 ```
 
@@ -13,9 +14,10 @@ import { HlmMenusImports } from '@zadex/helm/menus';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `hlm-dropdown-menu, hlm-dropdown-menu-sub` | no inputs | - |
+| `[hlmContextArea]` | no inputs | - |
 
 ## Do
 

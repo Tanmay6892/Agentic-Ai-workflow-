@@ -3,21 +3,25 @@ A preview shown when hovering a link.
 ## Usage
 
 ```ts
-import { HlmOverlaysImports } from '@zadex/helm/overlays';
+import { HlmHoverCardImports } from '@zadex/helm/hover-card';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<brn-hover-card>
-  <button hlmBtn variant="link" brnHoverCardTrigger>@asha</button>
-  <div *brnHoverCardContent class="zdx-popover">...</div>
-</brn-hover-card>
+<hlm-hover-card>
+  <button hlmBtn variant="link" hlmHoverCardTrigger>@asha</button>
+  <div *hlmHoverCardPortal hlmHoverCardContent>...</div>
+</hlm-hover-card>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `hlm-hover-card` | no inputs | - |
+| `[hlmHoverCardTrigger]` | showDelay, hideDelay, animationDelay, sideOffset, align, brnHoverCardTriggerFor | - |
+| `[hlmHoverCardPortal]` | no inputs | - |
+| `[hlmHoverCardContent]` | no inputs | - |
 
 ## Do
 

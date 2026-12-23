@@ -3,7 +3,7 @@ A table with filtering, sorting, selection and paging.
 ## Usage
 
 ```ts
-import { HlmContentImports } from '@zadex/helm/content';
+import { HlmDataImports } from '@zadex/helm/data';
 ```
 
 ```html
@@ -16,9 +16,10 @@ import { HlmContentImports } from '@zadex/helm/content';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmTableContainer]` | no inputs | - |
+| `table[hlmTable]` | no inputs | - |
 
 ## Do
 

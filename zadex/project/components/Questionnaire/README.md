@@ -3,27 +3,36 @@ Asks questions one at a time, as an AI assistant or onboarding flow would.
 ## Usage
 
 ```ts
-import { HlmConversationImports } from '@zadex/helm/conversation';
+import { HlmQuestionnaireImports } from '@zadex/helm/questionnaire';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
-<form brnQuestionnaire>
-  <fieldset brnQuestionnaireItem name="role" required>
-    <legend brnQuestionnaireTitle>What is your role?</legend>
-    <div brnQuestionnaireChoices>
-      <label brnQuestionnaireChoice value="Designer"><input brnQuestionnaireChoiceInput /><span brnQuestionnaireChoiceLabel>Designer</span></label>
+<form hlmQuestionnaire>
+  <fieldset hlmQuestionnaireItem name="role" required>
+    <legend hlmQuestionnaireTitle>What is your role?</legend>
+    <div hlmQuestionnaireChoices>
+      <label hlmQuestionnaireChoice value="Designer"><input hlmQuestionnaireChoiceInput /><span hlmQuestionnaireChoiceLabel>Designer</span></label>
     </div>
-    <p brnQuestionnaireError>Choose an answer.</p>
+    <p hlmQuestionnaireError>Choose an answer.</p>
   </fieldset>
-  <button brnQuestionnaireNext>Next</button>
+  <button hlmBtn hlmQuestionnaireNext type="button">Next</button>
 </form>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `form[hlmQuestionnaire]` | items, defaultItem, item, shortcuts, noValidate | - |
+| `fieldset[hlmQuestionnaireItem]` | name, multiple, required, disabled, itemInvalid, aria-describedby, aria-keyshortcuts | - |
+| `legend[hlmQuestionnaireTitle]` | no inputs | - |
+| `[hlmQuestionnaireChoices]` | no inputs | - |
+| `label[hlmQuestionnaireChoice]` | value, disabled, defaultChecked, checked | - |
+| `input[hlmQuestionnaireChoiceInput]` | no inputs | - |
+| `[hlmQuestionnaireChoiceLabel]` | no inputs | - |
+| `[hlmQuestionnaireError]` | id, requiredMessage, optionalMessage | - |
+| `button[hlmQuestionnaireNext]` | disabled | - |
 
 ## Do
 

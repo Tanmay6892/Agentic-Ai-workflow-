@@ -3,21 +3,25 @@ A searchable list of actions.
 ## Usage
 
 ```ts
-import { HlmMenusImports } from '@zadex/helm/menus';
+import { HlmCommandImports } from '@zadex/helm/command';
 ```
 
 ```html
-<div hlmCommand class="zdx-command">
-  <input brnCommandInput aria-label="Search commands" />
-  <div brnCommandList><button hlmCommandItem value="New file">New file</button></div>
+<div hlmCommand>
+  <div hlmCommandSearch><input hlmCommandInput aria-label="Search commands" /></div>
+  <div hlmCommandList aria-label="Commands"><button hlmCommandItem value="New file">New file</button></div>
 </div>
 ```
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmCommand]` | id, filter, disabled, search | - |
+| `[hlmCommandSearch]` | no inputs | - |
+| `input[hlmCommandInput]` | id | - |
+| `[hlmCommandList]` | id, aria-label | - |
+| `button[hlmCommandItem]` | id, value, disabled | - |
 
 ## Do
 

@@ -1,3 +1,5 @@
+import sys
+if "--force" not in sys.argv: raise SystemExit("One-off scaffold: it would overwrite hand-edited helm files. Pass --force if that is intended.")
 # Generates the thin "styled part" directives; richer components are hand-written below.
 import re
 def part(cls,selector,css,brain=None,inputs=(),outputs=(),extra=''):

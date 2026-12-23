@@ -16,9 +16,13 @@ import { HlmContentImports } from '@zadex/helm/content';
 
 ## API
 
-| Input | Values | Default |
+| Part | Inputs | Default |
 |---|---|---|
-| see Usage | attributes and parts | - |
+| `[hlmItem]` | no inputs | - |
+| `[hlmItemMedia]` | no inputs | - |
+| `[hlmItemContent]` | no inputs | - |
+| `[hlmItemTitle]` | no inputs | - |
+| `[hlmItemActions]` | no inputs | - |
 
 ## Do
 

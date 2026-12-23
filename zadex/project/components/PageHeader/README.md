@@ -4,6 +4,7 @@ The title, context and main actions of a page.
 
 ```ts
 import { HlmDataImports } from '@zadex/helm/data';
+import { HlmButtonImports } from '@zadex/helm/button';
 ```
 
 ```html
